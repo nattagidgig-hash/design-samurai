@@ -1,0 +1,27 @@
+# Changelog
+
+## 2.0.0 - 2026-12-12
+
+### Added
+- Four skills: `accessibility-pro` (WCAG 2.2 AA), `ai-ux-pro` (AI features and agents), `layout-pro` (responsive and container queries), `dataviz-pro` (charts and dashboards).
+- Default token set in W3C DTCG 2025.10 format: primitives, semantic Light and Dark, base scales.
+- `tokens.css` for Tailwind CSS v4 with a shadcn/ui variable bridge.
+- Thai typography guide, Thai UX writing guide, WCAG 2.2 checklist, motion code reference, component spec library, AI pattern specs, layout patterns.
+- `scripts/tokens.py` (build + contrast check), `scripts/sync.py` (shared rules + mirrors), `scripts/lint.py`, `scripts/grade.py`, `evals/evals.json`, GitHub Actions CI.
+- Thai trigger phrases in every skill description; `CLAUDE.md` importing `AGENTS.md`.
+
+### Changed
+- All six original skills rewritten around tokens, with depth moved to `references/` (each SKILL.md is now under 160 lines).
+- Shared rules (language, anti-slop writing, hard rules) live in `shared/samurai-rules.md` and are injected into every skill.
+- Line height for Thai: 1.7 body, 1.45 headings and buttons. Thai UI text minimum 14px.
+- Target size guidance aligned with WCAG 2.2 SC 2.5.8 (24px minimum) plus platform guidance (44pt iOS, 48dp Android).
+- Motion examples use the `motion` package (`motion/react`) and CSS-first techniques (@starting-style, View Transitions, scroll-driven animations).
+
+### Fixed
+- Default tokens that failed WCAG AA: white text on the Dark primary fill (3.68:1), `color-icon-muted` (2.54:1), input border (1.47:1), status colors used as text (3.19-3.3:1). All required pairs now pass in both modes.
+- Component specs and examples no longer contain raw hex values, which contradicted the pack's own rule.
+- `install.sh` nested a second copy inside each skill folder on reinstall and hid errors with `|| true`. It now replaces folders cleanly and supports `--only`, `--project`, `--uninstall`, `--dry-run`.
+
+## 1.0.0
+
+- Initial release: six skills.

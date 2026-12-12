@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Token contrast and generated files
+        run: python3 scripts/tokens.py check-generated
+      - name: Shared rules and agent mirrors in sync
+        run: python3 scripts/sync.py --check
+      - name: Skill lint (frontmatter, length, hex, emoji, references)
+        run: python3 scripts/lint.py
+      - name: Installer installs twice without nesting
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          ./install.sh --only claude
+          ./install.sh --only claude
+          test ! -d "$HOME/.claude/skills/design-system-pro/design-system-pro"
+          test -f "$HOME/.claude/skills/design-system-pro/assets/tokens.css"

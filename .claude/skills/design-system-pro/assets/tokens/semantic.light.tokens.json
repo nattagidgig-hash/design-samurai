@@ -1,0 +1,217 @@
+{
+  "$description": "Semantic color tokens, light mode. Components reference these names only.",
+  "color-bg": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "Page background"
+  },
+  "color-bg-subtle": {
+    "$type": "color",
+    "$value": "{color.gray.50}",
+    "$description": "Section background, zebra rows"
+  },
+  "color-bg-surface": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "Card, input, dropdown surface"
+  },
+  "color-bg-surface-hover": {
+    "$type": "color",
+    "$value": "{color.gray.50}",
+    "$description": "Hover on list item, menu item, row"
+  },
+  "color-bg-surface-raised": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "Modal, popover, sheet"
+  },
+  "color-bg-fill": {
+    "$type": "color",
+    "$value": "{color.blue.600}",
+    "$description": "Primary button fill, selected control"
+  },
+  "color-bg-fill-hover": {
+    "$type": "color",
+    "$value": "{color.blue.700}",
+    "$description": "Primary hover"
+  },
+  "color-bg-fill-active": {
+    "$type": "color",
+    "$value": "{color.blue.800}",
+    "$description": "Primary pressed"
+  },
+  "color-bg-fill-secondary": {
+    "$type": "color",
+    "$value": "{color.gray.100}",
+    "$description": "Secondary button fill"
+  },
+  "color-bg-fill-secondary-hover": {
+    "$type": "color",
+    "$value": "{color.gray.200}",
+    "$description": "Secondary hover"
+  },
+  "color-bg-fill-danger": {
+    "$type": "color",
+    "$value": "{color.red.600}",
+    "$description": "Destructive button fill"
+  },
+  "color-bg-fill-danger-hover": {
+    "$type": "color",
+    "$value": "{color.red.700}",
+    "$description": "Destructive hover"
+  },
+  "color-bg-disabled": {
+    "$type": "color",
+    "$value": "{color.gray.100}",
+    "$description": "Disabled control fill"
+  },
+  "color-bg-success": {
+    "$type": "color",
+    "$value": "{color.green.50}",
+    "$description": "Success banner, toast"
+  },
+  "color-bg-warning": {
+    "$type": "color",
+    "$value": "{color.amber.50}",
+    "$description": "Warning banner"
+  },
+  "color-bg-error": {
+    "$type": "color",
+    "$value": "{color.red.50}",
+    "$description": "Error banner, invalid field background"
+  },
+  "color-bg-info": {
+    "$type": "color",
+    "$value": "{color.blue.50}",
+    "$description": "Info banner"
+  },
+  "color-text": {
+    "$type": "color",
+    "$value": "{color.gray.900}",
+    "$description": "Headings, body"
+  },
+  "color-text-muted": {
+    "$type": "color",
+    "$value": "{color.gray.600}",
+    "$description": "Secondary text, helper text"
+  },
+  "color-text-disabled": {
+    "$type": "color",
+    "$value": "{color.gray.400}",
+    "$description": "Disabled label (exempt from contrast, pair with a reason)"
+  },
+  "color-text-on-fill": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "Text on color-bg-fill and color-bg-fill-danger"
+  },
+  "color-text-link": {
+    "$type": "color",
+    "$value": "{color.blue.700}",
+    "$description": "Inline link"
+  },
+  "color-text-success": {
+    "$type": "color",
+    "$value": "{color.green.700}",
+    "$description": "Success text and icon"
+  },
+  "color-text-warning": {
+    "$type": "color",
+    "$value": "{color.amber.700}",
+    "$description": "Warning text and icon"
+  },
+  "color-text-error": {
+    "$type": "color",
+    "$value": "{color.red.700}",
+    "$description": "Error text and icon"
+  },
+  "color-text-info": {
+    "$type": "color",
+    "$value": "{color.blue.700}",
+    "$description": "Info text and icon"
+  },
+  "color-border": {
+    "$type": "color",
+    "$value": "{color.gray.200}",
+    "$description": "Decorative divider, card edge"
+  },
+  "color-border-strong": {
+    "$type": "color",
+    "$value": "{color.gray.300}",
+    "$description": "Decorative emphasis"
+  },
+  "color-border-input": {
+    "$type": "color",
+    "$value": "{color.gray.500}",
+    "$description": "Input, checkbox, radio boundary (3:1)"
+  },
+  "color-border-focus": {
+    "$type": "color",
+    "$value": "{color.blue.600}",
+    "$description": "Focus ring"
+  },
+  "color-border-error": {
+    "$type": "color",
+    "$value": "{color.red.600}",
+    "$description": "Invalid input boundary"
+  },
+  "color-icon": {
+    "$type": "color",
+    "$value": "{color.gray.700}",
+    "$description": "Default icon"
+  },
+  "color-icon-muted": {
+    "$type": "color",
+    "$value": "{color.gray.500}",
+    "$description": "Secondary icon (still 3:1)"
+  },
+  "color-icon-on-fill": {
+    "$type": "color",
+    "$value": "{color.white}",
+    "$description": "Icon on primary or danger fill"
+  },
+  "color-data-1": {
+    "$type": "color",
+    "$value": "{color.blue.700}",
+    "$description": "Chart series 1"
+  },
+  "color-data-2": {
+    "$type": "color",
+    "$value": "{color.orange.700}",
+    "$description": "Chart series 2"
+  },
+  "color-data-3": {
+    "$type": "color",
+    "$value": "{color.emerald.700}",
+    "$description": "Chart series 3"
+  },
+  "color-data-4": {
+    "$type": "color",
+    "$value": "{color.purple.700}",
+    "$description": "Chart series 4"
+  },
+  "color-data-5": {
+    "$type": "color",
+    "$value": "{color.pink.700}",
+    "$description": "Chart series 5"
+  },
+  "color-data-6": {
+    "$type": "color",
+    "$value": "{color.cyan.700}",
+    "$description": "Chart series 6"
+  },
+  "color-bg-overlay": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0078,
+        0.0235,
+        0.0902
+      ],
+      "alpha": 0.6,
+      "hex": "#020617"
+    },
+    "$description": "Scrim behind modal and sheet"
+  }
+}

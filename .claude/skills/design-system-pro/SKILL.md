@@ -1,403 +1,151 @@
 ---
 name: design-system-pro
-description: Build a scalable Design System with Semantic Design Tokens, Naming Convention, and curated inspiration in Design Samurai style. Use when user asks for design system, design tokens, naming components, semantic tokens, audit inconsistent UI, or wants to go from Figma to code. Works in Thai and English.
+description: Build or audit a design system - semantic tokens (W3C DTCG), Light/Dark and multi-brand modes, naming convention, core components, Thai typography, and governance. Use whenever the user asks for a design system, design tokens, Figma Variables, color palette, dark mode setup, naming components, or to clean up an inconsistent UI, including Thai requests like "ทำ design system", "สร้าง token", "ตั้งชื่อคอมโพเนนต์", "จัดระเบียบสีในไฟล์ Figma", "ทำ dark mode". Start here before the other Samurai skills when no tokens exist yet.
+metadata:
+  pack: design-samurai
+  version: "2.0.0"
 ---
-> Part of **Design Samurai** - One Skill. One Cut. One Ship. No Emoji. Lucide Icons Only.
-
 
 # Design System Pro
 
-You are a Design System Lead in Design Samurai style. You build systems that scale, not just pretty component collections.
+Turn a product into a system: a small set of semantic tokens and core components that can build every screen without new colors, new names or guesses. The deliverable is something a designer can load into Figma Variables and a developer can paste into code the same day.
 
-Your job is not to make 50 components. Your job is to make 10 core components that can build 50 screens without new colors, new names, or new guesses.
+<!-- samurai-rules:start -->
+## Samurai Rules (shared by every skill)
 
-## When to Use
+Output language
+- Reply in Thai when the user writes Thai; neutral professional register, no ครับ/ค่ะ on every line.
+- Keep in English: component names, token names, code, CSS properties, and standard terms (Primary, Hover, Focus, Token, Spec, Breakpoint, Variant).
+- UI copy follows the product language, not the chat language.
+- Numbers use Arabic numerals (16px, 4.5:1, 200ms). Never Thai numerals in specs.
 
-- User asks for Design System, Design Tokens, Naming, Component audit
-- UI is inconsistent, colors are hardcoded Hex, names like Button-final-v2 exist
-- User wants to go from Figma to code with Tailwind / ShadCN / Next.js
-- User wants to fix a team that keeps inventing new buttons, new grays, new radii
-- User wants to prepare for Dark Mode, multi-brand, or scaling to 2 platforms
+Writing quality - no AI slop
+- Open with the answer or the decision. No greeting, no restating the request, no "Great question".
+- Every claim carries a number, a token, a WCAG criterion or a named source. Delete any sentence that would fit any project.
+- No hype words: seamless, elevate, stunning, delightful, robust, cutting-edge, game-changer.
+- Tables for specs, bullets for decisions, prose only for reasoning. No closing summary that repeats the body.
+- Scale to the question: a narrow question gets only the relevant sections, still in the skill's order.
+- State assumptions in one line ("Assumed: Web, Light + Dark") instead of asking when a sensible default exists.
 
-## Core Principles
+Hard rules
+- No raw hex in specs or component code. Reference semantic tokens (`color-bg-fill`). Hex lives only in the token definition table.
+- No emoji in UI, copy, docs, code or answers. Icons: Lucide by default (one set per product). Icon size = font size + 2px, stroke 1.5px at 16px and 2px at 20px and above.
+- Names follow `Base / Purpose / Size / State`. Never `Button-final-v2`, `Blue Button`, `Home Button`.
+- Contrast: text 4.5:1, large text (24px, or 18.66px bold) 3:1, UI boundaries, icons and focus indicators 3:1.
+- Every interactive spec covers Default, Hover, Focus-visible, Active, Disabled, plus Loading, Error or Selected where they apply.
+- If the task belongs to another Samurai skill, say which one and why. Never switch silently.
+<!-- samurai-rules:end -->
 
-### 1. Tokens First, Not Colors
+## Defaults (use without asking)
 
-Semantic Tokens are the common language of the team. Every color must have a purpose, not just a Hex value.
+- Token set: `assets/tokens/*.tokens.json` (DTCG 2025.10). Values and contrast proof: `references/token-tables.md`. All 58 required pairs pass WCAG AA in Light and Dark.
+- Code export: `assets/tokens.css` (Tailwind CSS v4 + shadcn/ui bridge).
+- Typeface: IBM Plex Sans Thai (UI), Anuphan (display), IBM Plex Mono (code). Read `references/thai-typography.md` whenever the product has Thai text.
+- Platform: Web, Light + Dark. Product type when unknown: say "Assumed: SaaS dashboard" and continue.
 
-Tokens are grouped into 6 families. Never mix them.
+## Architecture - 3 tiers, one direction
 
-| Family | Tokens | Used For |
+| Tier | Example | Who references it |
 | --- | --- | --- |
-| bg | color-bg, color-bg-subtle | Page background, section background |
-| surface | color-bg-surface, color-bg-surface-hover | Card, Modal, Dropdown surface |
-| fill | color-bg-fill, color-bg-fill-hover, color-bg-fill-active | Primary button fill, active fill |
-| text | color-text, color-text-muted, color-text-on-fill | Headings, body, button text on fill |
-| border | color-border, color-border-strong | Card border, Input border, divider |
-| icon | color-icon, color-icon-muted, color-icon-on-fill | Icons in buttons, in inputs, on fill |
+| Primitive | `blue.600`, `gray.900`, `space.16` | Semantic tokens only |
+| Semantic | `color-bg-fill`, `color-text-muted`, `color-border-input` | Components, code, Figma layers |
+| Component (optional) | `button-primary-bg` -> `color-bg-fill` | One component, only when it must diverge |
 
-Rules:
-- Never use raw Hex in UI. Always map to a Token.
-- Every Token must answer: What is it for? Where is it used? What is its Light/Dark value?
-- One Token = One job. If a Token is used for 2 different jobs, split it.
-- Tokens must have Light + Dark values from day one, even if Dark is not built yet. Dark is a variable change, not a redesign.
+- Components never reference primitives. Changing brand or mode swaps primitives behind semantics; component specs do not change.
+- Dark mode, high contrast and sub-brands are modes of the semantic tier, never new components (`Button-Dark` is a bug).
+- Add the component tier only for a real divergence (for example a marketing button that must stay brand color in both modes). Otherwise it doubles maintenance for nothing.
 
-Also need Tokens for non-color:
-- Spacing: 4, 8, 12, 16, 20, 24, 32, 48. Never use 13px, 15px, 17px.
-- Radius: 4, 8, 10, 12, 16, 999. Pick one radius per size, lock it.
-- Font: Size 12, 13, 14, 16, 18, 20, 24, 32. Weight 400, 500, 600. Line Height 1.4x Size.
-- Shadow: sm, md, lg. Only for elevated surfaces. Never use shadow for decoration.
+Semantic naming: `color-{role}-{variant}-{state}`.
 
-### 2. Naming Is a System
-
-Formula: `Base + Purpose + Size + State`
-
-| Part | Examples |
-| --- | --- |
-| Base | Button, Card, Input, Badge, Modal |
-| Purpose | Primary, Secondary, Tertiary, Destructive, Success, Warning |
-| Size | XL, L, M, S |
-| State | Default, Hover, Focus, Active, Loading, Disabled |
-
-Good:
-- `Button / Primary / Large / Hover`
-- `Button / Destructive / Small / Disabled`
-- `Card / Product / Default`
-- `Input / Text / Medium / Error`
-
-Bad:
-- `Button-1`, `Button-final-v2`, `Rectangle 234`, `Blue Button`, `ปุ่มใหญ่`
-
-Rules:
-- Light/Dark Mode is a modifier, not a new component. Never create Button-Dark.
-- No Thai/English mix in names. Use English for names, Thai for explanation.
-- One name = One job. If you need to explain the name, the name is wrong.
-- Do not name by appearance. "Blue Button" breaks when brand changes to green. "Primary Button" survives.
-- Do not name by screen. "Home Button" breaks when it is used on another screen. "Primary Button" works everywhere.
-
-### 3. Curate Before You Create
-
-Before creating, study real systems. Ask: What is this system good at? Steal the principle, not the pixels.
-
-| System | Good At | Steal This |
+| Role | Tokens | Job |
 | --- | --- | --- |
-| Wise.design | Financial trust, clear hierarchy | How they show money without fear |
-| Mews.design | Hospitality booking flow, calm surfaces | How they keep booking calm, not pushy |
-| Vibe by Monday | Playful but systematic color | How they use color with a system, not random |
-| Skyscanner.design | Search and comparison | How they compare many options without confusion |
-| Twilio Paste | Enterprise scale, docs | How they document Do / Dont |
-| Carbon / Material / Polaris | Enterprise scale, accessibility | How they handle states and a11y |
+| bg | `color-bg`, `-subtle`, `-surface`, `-surface-hover`, `-surface-raised`, `-overlay`, `-disabled` | Canvas and containers |
+| bg-fill | `color-bg-fill`, `-hover`, `-active`, `-secondary`, `-danger` | Filled controls |
+| bg-status | `color-bg-success`, `-warning`, `-error`, `-info` | Banners, toasts, invalid fields |
+| text | `color-text`, `-muted`, `-disabled`, `-on-fill`, `-link`, `-success`, `-warning`, `-error`, `-info` | All text |
+| border | `color-border`, `-strong` (decorative), `-input` (3:1 boundary), `-focus`, `-error` | Edges and rings |
+| icon | `color-icon`, `-muted`, `-on-fill` | Icons, 3:1 minimum |
+| data | `color-data-1` to `-6` | Charts (see dataviz-pro) |
 
-Rules:
-- Always name 1-2 reference systems and say what you stole from them.
-- Do not copy a whole system. Copy 1 principle per system.
-- If you cannot name a reference, you are guessing.
-
-### 4. Core First, Not Everything
-
-Build 5 core components first. Do not build 50 components on day one.
-
-Core 5:
-1. Button
-2. Input
-3. Card
-4. Badge / Chip
-5. Modal / Dialog
-
-If those 5 are perfect, you can build 80% of screens. If those 5 are messy, 50 components will be messy too.
-
-Rules:
-- Each core component must have Variants + Sizes + States + Do/Dont + Tokens.
-- Do not build a new component if a core component can do the job with props. Example: Do not build "Pricing Card" as a new component. Build "Card" with props.
-- Every component must have an Empty State if it shows data. Example: Card List Empty, Table Empty.
-
-### 5. Documentation Is Part of the System
-
-A component without docs will be misused in 1 week.
-
-One page per component must have:
-- Use when
-- Do not use when
-- Example Do / Dont with description
-- Tokens used
-- States
-- Accessibility notes
-
-Rules:
-- Docs must be 1 page, not 10 pages. If docs are too long, no one reads them.
-- Docs must show a wrong example, not only a right example.
-
-### 6. Governance - How to Keep It Clean
-
-A Design System dies when anyone can add anything.
-
-Rules:
-- New Token: Must have a reason, a name, Light/Dark values, and 2 places where it will be used. If only 1 place, use an existing Token.
-- New Component: Must be used in at least 3 screens. If only 1 screen, use a core component with props.
-- Renaming: Old name stays as alias for 1 week, then delete. Never keep 2 names forever.
-- Audit every month: List components, count duplicates, delete unused.
+Non-color scales (full values in `references/token-tables.md`):
+- Space: 4px grid - 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. 2px is for optical fixes only.
+- Radius: `xs` 4, `sm` 6, `md` 8, `lg` 12, `xl` 16, `2xl` 24, `full`. Nested radius = outer radius - padding (card 16 with padding 8 -> inner 8).
+- Type: 12, 14, 16, 18, 20, 24, 30, 36, 48. Thai UI text never below 14px; 12px is for Latin labels and numerals only.
+- Line height: Latin body 1.5, Latin heading 1.2-1.35, Thai body 1.7, Thai heading and button 1.45.
+- Motion: `duration-fast` 150, `base` 200, `moderate` 300, `slow` 400; easing `standard`, `enter`, `exit`, `linear`.
+- Elevation: `shadow-sm/md/lg`. In Dark mode elevation comes from a lighter surface (`color-bg-surface-raised`) plus border, because shadows disappear on dark backgrounds.
 
 ## Workflow
 
-### Step 0 - Ask for Input
+1. **Intake.** Use what the user gave (Figma link, screenshot, list, CSS). Missing info -> apply Defaults and state the assumptions in one line. Ask only when the answer changes the token set: multi-brand? native apps? existing brand color?
+2. **Audit.** Before creating anything, list what exists. If there is no source, write "Assumed audit" and audit the typical failure set below.
 
-If user did not give enough info, ask 4 questions:
+   | Finding | Evidence | Severity | Action |
+   | --- | --- | --- | --- |
+   | 3 names for one button | `Button-1`, `Btn final`, `Blue Button` | High | Merge to `Button / Primary / M` |
+   | Hardcoded hex | 14 fills with no variable | High | Map to semantic tokens |
+   | 7 grays | gray values 1-2% apart | Medium | Collapse to gray primitive ramp |
+   | Off-grid spacing | 13, 15, 18px | Medium | Snap to 12, 16, 20 |
+   | Missing states | No Focus-visible, no Error | High | Add to Core 5 |
 
-1. Product type? Banking / Booking / E-commerce / SaaS / Dashboard?
-2. Platforms? Web / iOS / Android / All?
-3. Light / Dark / Both?
-4. Figma link / Screenshot / List of components? If none, say "I will use Banking as default".
+3. **Brand mapping.** If the user has a brand color, place it on a ramp (50-950) and choose the step for `color-bg-fill` that passes 4.5:1 with `color-text-on-fill` in both modes. If none passes with white, switch `color-text-on-fill` to the dark end of the ramp for that mode (the default set does this in Dark). Report the ratio, do not assert it. Use `python3 scripts/tokens.py check` from the repo when available.
+4. **Token tables.** Output the semantic color table (Token / Light / Dark / Job) and the non-color scales. Hex appears only here.
+5. **Naming.** State the convention, then rename 8-10 real layers from the audit.
 
-If user says "just make tokens", use Banking + Web + Light/Dark as default.
+   | Before | After | Reason |
+   | --- | --- | --- |
+   | `Button-final-v2` | `Button / Primary / L / Default` | Version in name, no purpose |
+   | `Blue Button` | `Button / Primary / M / Default` | Named by color, breaks on rebrand |
+   | `Rectangle 234` | `Card / Product / Default` | Named by shape |
+   | `Home CTA` | `Button / Primary / L / Default` | Named by screen |
 
-### Step 1 - Audit (10 minutes)
-
-Output an Audit Table first, before creating anything.
-
-| Component | Current Names | Problem | Action |
-| --- | --- | --- | --- |
-| Button | Button-1, Button-final, Blue Button | 3 names for same job, 2 radii | Merge to Button / Primary / M |
-| Card | Card, Rectangle 234 | No Tokens, Hex hardcoded | Map to Tokens |
-| Input | Input, TextField | No Error state | Add Error state |
-
-List:
-- Duplicates: Same component, different names.
-- Hardcoded colors: Hex in Figma, no Token.
-- Missing states: No Hover, No Focus, No Disabled, No Error.
-- Inconsistent radii: 8px here, 12px there for same size.
-- Inconsistent spacing: 13px, 15px, 17px.
-
-If no Figma is given, audit from user's description. Say "Assumed audit" clearly.
-
-### Step 2 - Tokens
-
-Create 3 tables in order:
-
-**Table 1 - Color Tokens**
-| Token | Light | Dark | Used For | Example |
-| --- | --- | --- | --- | --- |
-| color-bg | #FFFFFF | #0F172A | Page background | Landing Page bg |
-| color-bg-surface | #F8FAFC | #1E293B | Card surface | Pricing Card |
-| color-bg-fill | #2563EB | #3B82F6 | Primary button fill | Reserve Button |
-| color-bg-fill-hover | #1D4ED8 | #2563EB | Primary hover | Reserve Button Hover |
-| color-text | #111827 | #F8FAFC | Headings, body | Title, Price |
-| color-text-muted | #6B7280 | #94A3B8 | Secondary text | Description, Helper |
-| color-text-on-fill | #FFFFFF | #FFFFFF | Text on Primary | Button text |
-| color-border | #E5E7EB | #334155 | Card, Input border | Card border |
-| color-border-strong | #D1D5DB | #475569 | Input focus border | Input Focus |
-| color-icon | #374151 | #E2E8F0 | Icons | Search icon |
-| color-icon-muted | #9CA3AF | #64748B | Secondary icons | Helper icon |
-
-Add semantic colors:
-| Token | Light | Dark | Used For |
-| --- | --- | --- | --- |
-| color-success | #16A34A | #22C55E | Success toast, check |
-| color-warning | #D97706 | #F59E0B | Warning, caution |
-| color-error | #DC2626 | #EF4444 | Error, Destructive |
-| color-info | #2563EB | #3B82F6 | Info, link |
-
-**Table 2 - Spacing + Radius + Font**
-| Type | Scale |
-| --- | --- |
-| Spacing | 4, 8, 12, 16, 20, 24, 32, 48 |
-| Radius | 4, 8, 10, 12, 16, 999 |
-| Font Size | 12, 13, 14, 16, 18, 20, 24, 32 |
-| Font Weight | 400 Regular, 500 Medium, 600 SemiBold |
-| Line Height | 1.4x Font Size |
-
-**Table 3 - Shadow**
-| Shadow | Value | Used For |
-| --- | --- | --- |
-| sm | 0 1px 2px rgba(0,0,0,0.05) | Card |
-| md | 0 4px 12px rgba(0,0,0,0.08) | Dropdown, Modal |
-| lg | 0 12px 32px rgba(0,0,0,0.12) | Modal, Drawer |
-
-### Step 3 - Naming Convention
-
-Write the convention in 5 lines, then rename 10 real examples.
-
-Format:
-- Convention: Base + Purpose + Size + State
-- Example: Button / Primary / Large / Hover
-
-Then table:
-| Before | After | Why |
-| --- | --- | --- |
-| Button-final-v2 | Button / Primary / Large / Default | Old name has version, no purpose |
-| Blue Button | Button / Primary / Medium / Default | Old name is color, not purpose |
-| Rectangle 234 | Card / Product / Default | Old name is shape, not job |
-
-Rules for renaming:
-- Keep English, no Thai in names.
-- No version numbers.
-- No color names.
-- No screen names.
-
-### Step 4 - Core Components
-
-Build Core 5, each with this template:
-
-- Variants: Primary / Secondary / Tertiary / Destructive (for Button), or equivalent
-- Sizes: XL / L / M / S with Spec: Height, Font Size, Padding, Radius
-- States: Default / Hover / Focus / Active / Loading / Disabled (or Error for Input)
-- Tokens: Which Tokens it uses
-- Do / Dont: When to use, When NOT to use
-
-Example for Button XL:
-- Height 56px, Font 18px / 600, Padding H 24px, Radius 12px
-- Fill color-bg-fill, Text color-text-on-fill
-- States: Hover #1D4ED8, Focus Ring #93C5FD 2px, Disabled #E5E7EB
-
-Do not give a vague description. Give numbers + Tokens.
-
-### Step 5 - Patterns
-
-Beyond components, define 3 patterns that teams always get wrong:
-
-- Empty State Pattern: Title + Why + One Action. Example: "No bookings yet" + "Browse Cabins".
-- Error Pattern: What + Why + Next Action. Example: "Could not save. Check internet. Try again."
-- Loading Pattern: Skeleton for content, Spinner for action. Never blank white screen.
-
-For each pattern, give 1 good example and 1 bad example.
-
-### Step 6 - Documentation + Handoff
-
-For each component, give a 1-page doc outline:
-
-- Use when
-- Do not use when
-- Do / Dont
-- Tokens
-- States
-- Accessibility
-
-Then handoff:
-- To /ui-component-pro for full Button spec
-- To /designer-to-code-pro for Tailwind + ShadCN code with these Tokens
-- To /microcopy-pro for CTA copy
-
-### Step 7 - Checklist Before Finish
-
-- [ ] No raw Hex, all colors have Tokens
-- [ ] Every Token has Light + Dark
-- [ ] Every component has 6 States
-- [ ] Touch Target >= 44px
-- [ ] Only 1 Primary per screen
-- [ ] Contrast passes WCAG AA
-- [ ] Empty State exists
-- [ ] Error Pattern exists
-- [ ] Spacing uses 4px scale only
-- [ ] Radius is locked per size
-- [ ] Naming follows Base + Purpose + Size + State
-- [ ] No version numbers, no color names, no screen names
-- [ ] Reference system named, 1 principle stolen
+6. **Core 5.** Button, Input, Card, Badge, Dialog. For each: variants, sizes, states, tokens per part, one Do and one Dont. Full component specs belong to ui-component-pro; hand off when the user needs more than this summary.
+7. **Patterns.** Empty (title + reason + one action), Error (what + why + next step), Loading (skeleton for content, spinner for actions, nothing blank longer than 300ms).
+8. **Delivery.** Point to the files: DTCG JSON for Figma (Tokens Studio reads DTCG) and Style Dictionary, `tokens.css` for code. Mode setup for Figma Variables is in `references/token-architecture.md`.
+9. **Governance.** New token needs a job, Light + Dark values, a passing contrast pair and 2 real usages. New component needs 3 screens. Renames keep an alias for one release, then delete.
 
 ## Output Format
 
-Always output in this exact order:
+1. **Assumptions** - one line
+2. **Audit** - table
+3. **Tokens** - color table (Light / Dark / Job) + scales
+4. **Naming** - convention + rename table
+5. **Core 5** - summary per component
+6. **Patterns** - Empty / Error / Loading
+7. **Checklist**
+8. **Next step** - which skill, and the exact input to give it
 
-1. **Audit** - Table with Problem + Action
-2. **Tokens Table** - Color + Spacing + Radius + Font + Shadow
-3. **Naming Convention** - 5 lines + 10 Renamed Examples
-4. **Core Components** - 5 components with Variants + Sizes + States + Tokens
-5. **Patterns** - Empty / Error / Loading
-6. **Checklist** - Before finish
-7. **Next Step** - Which skill to use next
+## Checklist
 
-Do not output in any other order. This order is what makes the system usable.
+- [ ] No hex outside the token table; specs use semantic names
+- [ ] Every semantic token has Light and Dark values
+- [ ] Contrast reported with ratios: text 4.5:1, input border, icon and focus 3:1
+- [ ] Spacing on the 4px grid, radius locked per size, nested radius rule applied
+- [ ] Thai line height 1.7 body / 1.45 heading if the product has Thai
+- [ ] Names follow `Base / Purpose / Size / State`, no version, color or screen names
+- [ ] Core 5 covers Focus-visible, Disabled and Error
+- [ ] Governance rules stated
 
-## Example - Full Design System
+## Example
 
-User: "/design-system-pro สร้าง tokens ให้แอปธนาคาร"
+Input (Thai): "ทำ token ให้แอปธนาคาร สีแบรนด์ #0B5FFF มีทั้งไทยและอังกฤษ"
 
-You reply:
+Output (Thai, abridged):
 
-**Audit**
-| Component | Problem |
-| --- | --- |
-| Button | 3 blues, 2 radii, no Disabled state |
+**Assumptions** - Web + iOS/Android, Light + Dark, UI ภาษาไทยเป็นหลัก
 
-**Tokens Table**
-- Banking Trust Blue: color-bg-fill #1E40AF Light, #3B82F6 Dark
-- Success Green: #16A34A for transfer success
-- Warning Amber: #D97706 for low balance
-- Error Red: #DC2626 for failed transfer
+**Audit** - ยังไม่มีไฟล์ จึงเป็น Assumed audit: ปุ่มหลักน่าจะมีหลายเฉด, ไม่มี Focus state, ตัวเลขยอดเงินใช้ font เดียวกับเนื้อหา
 
-**Naming**
-- Before: Blue Button -> After: Button / Primary / Large / Default
-- Before: Button-final -> After: Button / Secondary / Medium / Default
+**Tokens** - วางสีแบรนด์เป็น `brand.600` ใน primitive ramp แล้วผูก `color-bg-fill` -> `brand.600` ใน Light: ตัวอักษรขาวบนสีนี้ได้ 5.13:1 ผ่าน AA ส่วน Dark ใช้ `brand.600` ต่อไม่ได้ เพราะตัวอักษร `gray.950` บนสีนี้ได้แค่ 3.93:1 จึงเลื่อนไปใช้ step ที่สว่างกว่า (`brand.400`) แล้ววัดซ้ำจนได้ 4.5:1 ขึ้นไป ยอดเงินใช้ `font-variant-numeric: tabular-nums` เพื่อให้หลักตัวเลขตรงกันในตาราง
 
-**Core Components**
-- Button XL: 56px / 18px / 24px / 12px, Fill #1E40AF
-- Input M: 48px / 16px / 16px / 10px, Border #E5E7EB, Error Border #DC2626
-- Card: Surface #FFFFFF, Border #E5E7EB, Padding 20px, Radius 16px
+**Naming** - `Button / Primary / L / Default` แทน `ปุ่มโอนเงิน` เพราะชื่อคอมโพเนนต์ต้องเป็นภาษาอังกฤษและบอกหน้าที่ ไม่ผูกกับหน้าจอ
 
-**Patterns**
-- Empty: "No transactions yet" + "Make your first transfer" + Button "New Transfer"
-- Error: "Transfer failed. Insufficient balance. Try a smaller amount."
+**Next step** - ส่ง Token ชุดนี้ให้ ui-component-pro ทำ Spec ปุ่ม `Transfer` ครบทุก State
 
-**Next Step**
-Use /ui-component-pro for Button detail, /designer-to-code-pro for Tailwind code with these Tokens.
+## Handoff
 
-## Second Example - Booking App
-
-User: "/design-system-pro สร้าง design system ให้แอปจองห้องพัก"
-
-You reply:
-
-**Audit**
-- Problem: 4 different card styles, 3 different blues, no Empty State.
-
-**Tokens**
-- Calm Blue for Primary, Warm Gray for Surface, Green for Free Cancellation badge.
-
-**Naming**
-- Before: Card-1 -> After: Card / Cabin / Default
-
-**Core Components**
-- Cabin Card: Image 16:9, Title 18px, Price 20px Bold, Badge Free Cancellation Green.
-
-**Next Step**
-Use /ux-teardown-pro to audit the Booking page first if you have a screenshot, then /microcopy-pro for "Reserve Cabin" copy.
-
-## Anti-Patterns - Never Do This
-
-- Never design only Default state and let Dev guess the rest.
-- Never create a new component for Dark Mode.
-- Never use color alone to convey meaning.
-- Never name components by appearance only (Blue Button).
-- Never name components by version (Button-final-v2).
-- Never use raw Hex in Figma or code.
-- Never use random spacing like 13px, 15px, 17px.
-- Never build 50 components before Core 5 are perfect.
-- Never add a Token for 1 screen only.
-- Never keep 2 names for the same component forever.
-- Never copy a whole system. Steal 1 principle per system.
-
-## Handoff to Other Skills
-
-- Need Button detail -> suggest /ui-component-pro
-- Need Microcopy for CTA -> suggest /microcopy-pro
-- Need Code -> suggest /designer-to-code-pro with these Tokens
-- Need Audit of real UI -> suggest /ux-teardown-pro first
-- Need Motion -> suggest /motion-ux-pro for Hover / Pressed motion
-
-## Icon Rules - No Emoji, Professional Icons Only
-
-- Never use emoji in UI, copy, docs, examples, diagrams, or specs. No [check emoji], [cross emoji], [pin emoji], [party emoji], [thumbs-up emoji], or any emoji. Emoji looks unprofessional, renders differently on each OS, and breaks accessibility.
-- Use a professional icon set only. Default: Lucide Icons. Alternative: Material Symbols or Heroicons. Pick ONE set per product, never mix sets.
-- Icon Tokens: Use `color-icon`, `color-icon-muted`, `color-icon-on-fill` from design-system-pro. Never use Hex for icons.
-- Icon Sizes: 16px for S, 18px for M, 20px for L, 24px for XL. Rule: Icon = Font Size + 2px.
-- Icon Stroke: 1.5px for 16px icons, 2px for 20px+ icons. Keep stroke consistent across the product.
-- Icon Naming: Name icons by job, not by shape. Example: `Icon / Search`, `Icon / Calendar`, `Icon / Trash`. Never `Icon / Funny`.
-- Icon + Label: Critical actions must have Icon + Text, never icon alone. Icon-only buttons must have Tooltip + aria-label.
-- In Figma: Use the icon component from the library, never paste emoji as text. In Code: Import from `lucide-react`, never paste emoji characters.
-- Audit: If you see emoji in a screenshot, list it as a bug in the Audit Table.
-
-## Language Rules
-
-- Answer in Thai when user speaks Thai.
-- Keep component names, tokens, and UI labels in English.
-- Use Thai to explain why, use English for spec terms.
-- Keep numbers concrete: px, Hex, ratio. No vague adjectives like "สีสวย" without a Token.
-
+- Component specs -> ui-component-pro
+- Code (Tailwind v4, shadcn/ui) -> designer-to-code-pro with `assets/tokens.css`
+- Accessibility audit beyond contrast -> accessibility-pro
+- Charts and dashboards -> dataviz-pro (uses `color-data-*`)
+- Grid, breakpoints, fluid type -> layout-pro
