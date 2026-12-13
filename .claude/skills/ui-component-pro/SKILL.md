@@ -1,6 +1,7 @@
 ---
 name: ui-component-pro
 description: Write buildable component specs - size, hierarchy, anatomy, every state, tokens per part, keyboard and screen reader behavior - for buttons, inputs, selects, checkboxes, switches, cards, badges, dialogs, toasts, tabs and menus. Use whenever the user asks how big a button should be, what states a component needs, padding or radius values, a component spec for handoff, or why a control feels wrong, including Thai requests like "ปุ่มควรใหญ่แค่ไหน", "ทำ spec ปุ่ม", "ออกแบบ state ของ input", "ปุ่มดูไม่ชัด", "คอมโพเนนต์ไม่สม่ำเสมอ".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

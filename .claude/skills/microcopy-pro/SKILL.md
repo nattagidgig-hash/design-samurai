@@ -1,6 +1,7 @@
 ---
 name: microcopy-pro
 description: Write and fix interface copy in Thai and English - buttons and CTAs, form labels, helper and error messages, empty states, confirmations, permission prompts, notifications, onboarding, AI feature copy, and voice and tone guidelines - with three testable versions and a test plan. Use whenever the user asks what a button should say, how to word an error, empty state or toast, why users drop off at a form or checkout, or wants UX writing reviewed or localized, including Thai requests like "ปุ่มนี้ควรเขียนว่าอะไร", "เขียน error message", "ช่วยเขียน microcopy", "แปล UI เป็นไทยให้เป็นธรรมชาติ", "ข้อความ empty state".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

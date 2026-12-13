@@ -1,6 +1,7 @@
 ---
 name: dataviz-pro
 description: Design charts, KPI cards and dashboards that answer a question at a glance - chart selection, data color tokens, axes and labels, number and date formatting for Thai and English, chart states, accessible alternatives, and dashboard information hierarchy. Use whenever the user asks which chart to use, how to design a dashboard, analytics or reporting screen, KPI or stat cards, chart colors, or why a chart is hard to read, including Thai requests like "ออกแบบ dashboard", "ควรใช้กราฟแบบไหน", "ทำกราฟให้อ่านง่าย", "การ์ด KPI", "สีของกราฟ".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

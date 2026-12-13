@@ -3,6 +3,7 @@
 ## 2.0.0 - 2026-12-12
 
 ### Added
+- MIT license (`LICENSE`) and `license: MIT` in every skill frontmatter.
 - Four skills: `accessibility-pro` (WCAG 2.2 AA), `ai-ux-pro` (AI features and agents), `layout-pro` (responsive and container queries), `dataviz-pro` (charts and dashboards).
 - Default token set in W3C DTCG 2025.10 format: primitives, semantic Light and Dark, base scales.
 - `tokens.css` for Tailwind CSS v4 with a shadcn/ui variable bridge.

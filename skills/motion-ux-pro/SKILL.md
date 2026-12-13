@@ -1,6 +1,7 @@
 ---
 name: motion-ux-pro
 description: Specify motion that explains what happened - feedback, transitions, loading, guidance, shared-element and scroll-linked motion - with duration and easing tokens, a 3-frame storyboard, a reduced-motion version and production code (CSS transitions, @starting-style, View Transitions API, scroll-driven animations, Motion for React). Use whenever the user asks for animation, transitions, micro-interactions, loading or skeleton behavior, page or modal transitions, or says motion feels slow, janky or dizzying, including Thai requests like "ทำ animation ตอนกดปุ่ม", "ออกแบบ transition", "motion ดูช้า", "ทำ micro-interaction", "loading ควรเป็นแบบไหน".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

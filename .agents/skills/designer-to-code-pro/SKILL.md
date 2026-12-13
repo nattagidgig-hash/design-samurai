@@ -1,6 +1,7 @@
 ---
 name: designer-to-code-pro
 description: Turn a Figma design, screenshot or description into production frontend - Next.js App Router, TypeScript, Tailwind CSS v4 and shadcn/ui - wired to the Samurai design tokens, with every state (loading, empty, error), responsive behavior, accessibility and a way to run it. Also writes prompts and project rules for AI coding tools (Claude Code, Cursor, Codex) and Figma MCP workflows. Use whenever the user asks to build a page or component from a design, convert Figma to code, set up Tailwind or shadcn with tokens, fix why code looks different from Figma, or write a prompt for an AI coding tool, including Thai requests like "แปลง Figma เป็นโค้ด", "สร้างหน้านี้ด้วย Next.js", "ตั้งค่า Tailwind กับ token", "โค้ดไม่เหมือนดีไซน์", "เขียน prompt ให้ Cursor".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

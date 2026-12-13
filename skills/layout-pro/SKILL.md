@@ -1,6 +1,7 @@
 ---
 name: layout-pro
 description: Design responsive and adaptive layouts - grids, breakpoints, container queries, fluid type and spacing with clamp(), content width, safe areas and viewport units, navigation patterns per screen size, and dense dashboard layouts - for web and app. Use whenever the user asks how to lay out a page, set up a grid or breakpoints, make a design responsive or work on mobile, tablet and desktop, adapt a desktop design to mobile, or fix spacing and alignment, including Thai requests like "จัด layout", "ทำ responsive", "ตั้ง grid", "ดีไซน์มือถือกับเดสก์ท็อป", "ระยะห่างไม่สม่ำเสมอ".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

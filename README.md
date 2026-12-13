@@ -80,3 +80,7 @@ python3 scripts/grade.py <skill> <case-id> answer.md   # ตรวจคำต�
 ```
 
 รายละเอียดอยู่ใน `CONTRIBUTING.md` และประวัติการเปลี่ยนแปลงอยู่ใน `CHANGELOG.md`
+
+## License
+
+[MIT](LICENSE) - ใช้ แก้ไข และนำไปใช้เชิงพาณิชย์ได้ โดยต้องคงข้อความลิขสิทธิ์ในไฟล์ `LICENSE` ไว้

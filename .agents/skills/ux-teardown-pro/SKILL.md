@@ -1,6 +1,7 @@
 ---
 name: ux-teardown-pro
 description: Tear down a real screen or flow and explain, with evidence, why users scan fast or get stuck - visual anchoring, hierarchy, scroll flow, heuristics, accessibility, trust and dark patterns - then give fixes at three levels (5 minutes, 1 hour, system). Use whenever the user shares a screenshot, Figma frame, URL or app name and asks for a critique, review, UX audit, competitor analysis, or why a design feels good or bad, including Thai requests like "วิเคราะห์ UI หน้านี้", "รีวิวดีไซน์", "ทำไมแอปนี้ใช้ง่าย", "ช่วย critique หน่อย", "หน้านี้มีปัญหาอะไร".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

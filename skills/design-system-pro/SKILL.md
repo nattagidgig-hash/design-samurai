@@ -1,6 +1,7 @@
 ---
 name: design-system-pro
 description: Build or audit a design system - semantic tokens (W3C DTCG), Light/Dark and multi-brand modes, naming convention, core components, Thai typography, and governance. Use whenever the user asks for a design system, design tokens, Figma Variables, color palette, dark mode setup, naming components, or to clean up an inconsistent UI, including Thai requests like "ทำ design system", "สร้าง token", "ตั้งชื่อคอมโพเนนต์", "จัดระเบียบสีในไฟล์ Figma", "ทำ dark mode". Start here before the other Samurai skills when no tokens exist yet.
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

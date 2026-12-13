@@ -1,6 +1,7 @@
 ---
 name: ai-ux-pro
 description: Design AI-powered features people can trust and control - chat and copilot interfaces, prompt inputs, streaming responses, citations and sources, uncertainty and errors, agent progress and approvals, generated content review, feedback loops, onboarding, privacy disclosure and cost or limit messaging. Use whenever the user designs or critiques a chatbot, AI assistant, copilot, agent, AI search, summarization, generative image or text feature, or asks how to show AI confidence, loading or mistakes, including Thai requests like "ออกแบบหน้าแชตบอท", "UX ของฟีเจอร์ AI", "ทำ AI assistant ในแอป", "แสดงว่า AI กำลังคิด", "ออกแบบ agent ให้ผู้ใช้อนุมัติ".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"

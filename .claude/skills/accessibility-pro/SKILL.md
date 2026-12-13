@@ -1,6 +1,7 @@
 ---
 name: accessibility-pro
 description: Audit and fix accessibility against WCAG 2.2 AA - contrast, keyboard and focus, screen reader semantics, target size, forms, motion, zoom and reflow - for designs, prototypes and live code, with severity-ranked findings, exact fixes and a test plan (axe, keyboard, VoiceOver, TalkBack, NVDA with Thai). Use whenever the user asks for an accessibility or a11y review, WCAG compliance, screen reader support, keyboard navigation, color contrast, inclusive design, or preparing for an accessibility law or audit, including Thai requests like "ตรวจ accessibility", "เช็ค WCAG", "คนตาบอดใช้ได้ไหม", "contrast ผ่านไหม", "ทำให้ใช้คีย์บอร์ดได้".
+license: MIT
 metadata:
   pack: design-samurai
   version: "2.0.0"
