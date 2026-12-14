@@ -18,8 +18,10 @@ Method: one fresh subagent per case (Claude Opus 5.5, Claude Code), prompt sent 
 | ai-1 | ai-ux-pro | pass | pass: approval with preview, acceptance and edit metrics | 134 |
 | lay-1 | layout-pro | pass | pass | 121 |
 | viz-1 | dataviz-pro | pass | pass: sorted horizontal bar, cites Cleveland and McGill | 55 |
+| uxr-1 | ux-research-pro | pass | pass: Go / No-go rule, goal tasks, SUS skipped under 12 people | 101 |
+| uxr-2 | ux-research-pro | pass | pass: n of 6, flags P1 praise as kreng jai, severity 4 for hidden fee | 37 |
 
-Triggering: 14/14 picked the correct skill without being told. 13/14 opened the skill's `references/` files.
+Triggering: 16/16 picked the correct skill without being told (uxr-1 and uxr-2 added after `ux-research-pro` shipped). 15/16 opened the skill's `references/` files.
 No hype words, greetings or emoji in any answer.
 
 ## Defects found and fixed in this commit
