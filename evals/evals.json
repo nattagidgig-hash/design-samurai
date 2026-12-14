@@ -232,6 +232,21 @@
           "PDPA consent and kreng jai mitigation",
           "States what the method cannot measure"
         ]
+      },
+      {
+        "id": "uxr-2",
+        "prompt": "สัมภาษณ์ผู้ใช้แอปสั่งอาหาร 6 คนเสร็จแล้ว ช่วยสรุป insight (โน้ต P1-P6: หาโค้ดส่วนลดไม่เจอ, ค่าส่งโผล่หน้าสุดท้าย, P1 บอกใช้ง่ายแต่หลงทาง)",
+        "require_text": [
+          "insight"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Evidence counts as n of 6, no percentages",
+          "Discount code discoverability and late delivery fee as top findings",
+          "Notes that praise from P1 conflicts with observed behavior (kreng jai)",
+          "Recommendations with severity or priority",
+          "Lists what remains unknown and how to measure it (analytics)"
+        ]
       }
     ]
   }
