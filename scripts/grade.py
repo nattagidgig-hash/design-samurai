@@ -36,8 +36,8 @@ def main():
             failures.append(f"forbidden pattern found: {pattern}")
     if case.get("forbid_hex"):
         for line in answer.splitlines():
-            # hex is allowed only inside token definition tables (rows that start with a token name)
-            if HEX.search(line) and not re.match(r"\s*\|\s*`?color-", line):
+            # hex is allowed only in table rows that also name the semantic token (token definition tables)
+            if HEX.search(line) and not (line.lstrip().startswith("|") and re.search(r"`?color-[a-z]", line)):
                 failures.append(f"hex outside token table: {line.strip()[:80]}")
     print(f"Case {case_id}: {case['prompt']}")
     if failures:
