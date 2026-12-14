@@ -491,133 +491,136 @@
         }
       }
     },
-    "orange": {
-      "400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9843,
-            0.5725,
-            0.2353
-          ],
-          "hex": "#FB923C"
+    "chart": {
+      "$description": "Categorical chart hues chosen by search: >= 3:1 on surface and CIEDE2000 >= 10 between every pair under protanopia, deuteranopia and tritanopia (Machado 2009). Light step / dark step share a hue.",
+      "lavender": {
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6275,
+              0.502,
+              0.7529
+            ],
+            "hex": "#A080C0"
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9725,
+              0.7529,
+              0.9412
+            ],
+            "hex": "#F8C0F0"
+          }
         }
       },
-      "700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7608,
-            0.2549,
-            0.0471
-          ],
-          "hex": "#C2410C"
-        }
-      }
-    },
-    "emerald": {
-      "400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.2039,
-            0.8275,
-            0.6
-          ],
-          "hex": "#34D399"
-        }
-      },
-      "700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0157,
-            0.4706,
-            0.3412
-          ],
-          "hex": "#047857"
-        }
-      }
-    },
-    "purple": {
-      "400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7529,
-            0.5176,
-            0.9882
-          ],
-          "hex": "#C084FC"
+      "magenta": {
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6275,
+              0.0,
+              0.502
+            ],
+            "hex": "#A00080"
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9098,
+              0.2824,
+              0.5961
+            ],
+            "hex": "#E84898"
+          }
         }
       },
-      "700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.4941,
-            0.1333,
-            0.8078
-          ],
-          "hex": "#7E22CE"
-        }
-      }
-    },
-    "pink": {
-      "400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9569,
-            0.4471,
-            0.7137
-          ],
-          "hex": "#F472B6"
-        }
-      },
-      "700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7451,
-            0.0941,
-            0.3647
-          ],
-          "hex": "#BE185D"
-        }
-      }
-    },
-    "cyan": {
-      "400": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.1333,
-            0.8275,
-            0.9333
-          ],
-          "hex": "#22D3EE"
+      "gold": {
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6588,
+              0.5333,
+              0.2196
+            ],
+            "hex": "#A88838"
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9098,
+              0.6275,
+              0.251
+            ],
+            "hex": "#E8A040"
+          }
         }
       },
-      "700": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.0549,
-            0.4549,
-            0.5647
-          ],
-          "hex": "#0E7490"
+      "teal": {
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0,
+              0.6275,
+              0.5647
+            ],
+            "hex": "#00A090"
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2196,
+              0.9098,
+              0.7216
+            ],
+            "hex": "#38E8B8"
+          }
+        }
+      },
+      "moss": {
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2196,
+              0.4078,
+              0.0627
+            ],
+            "hex": "#386810"
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4392,
+              0.5647,
+              0.3451
+            ],
+            "hex": "#709058"
+          }
         }
       }
     }

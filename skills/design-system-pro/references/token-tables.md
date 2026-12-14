@@ -44,11 +44,11 @@ Hex values appear in this file and in the JSON only. Specs and code reference to
 | `color-icon-muted` | #64748B | #94A3B8 | gray.500 / gray.400 | Secondary icon (still 3:1) |
 | `color-icon-on-fill` | #FFFFFF | #020617 | white / gray.950 | Icon on primary or danger fill |
 | `color-data-1` | #1D4ED8 | #60A5FA | blue.700 / blue.400 | Chart series 1 |
-| `color-data-2` | #C2410C | #FB923C | orange.700 / orange.400 | Chart series 2 |
-| `color-data-3` | #047857 | #34D399 | emerald.700 / emerald.400 | Chart series 3 |
-| `color-data-4` | #7E22CE | #C084FC | purple.700 / purple.400 | Chart series 4 |
-| `color-data-5` | #BE185D | #F472B6 | pink.700 / pink.400 | Chart series 5 |
-| `color-data-6` | #0E7490 | #22D3EE | cyan.700 / cyan.400 | Chart series 6 |
+| `color-data-2` | #A080C0 | #F8C0F0 | chart.lavender.500 / chart.lavender.200 | Chart series 2 |
+| `color-data-3` | #A00080 | #E84898 | chart.magenta.700 / chart.magenta.400 | Chart series 3 |
+| `color-data-4` | #A88838 | #E8A040 | chart.gold.600 / chart.gold.400 | Chart series 4 |
+| `color-data-5` | #00A090 | #38E8B8 | chart.teal.600 / chart.teal.300 | Chart series 5 |
+| `color-data-6` | #386810 | #709058 | chart.moss.700 / chart.moss.400 | Chart series 6 |
 | `color-bg-overlay` | rgb(2 6 23 / 60%) | rgb(2 6 23 / 70%) | - / - | Scrim behind modal and sheet |
 
 ## Contrast proof
@@ -108,11 +108,11 @@ Hex values appear in this file and in the JSON only. Specs and code reference to
 | `color-text-info` on `color-bg-surface` | 4.5:1 (1.4.3) | 6.70 | 8.11 |
 | `color-text` on `color-bg-info` | 4.5:1 (1.4.3) | 16.40 | 14.04 |
 | `color-data-1` on `color-bg-surface` | 3.0:1 (1.4.11) | 6.70 | 5.75 |
-| `color-data-2` on `color-bg-surface` | 3.0:1 (1.4.11) | 5.18 | 6.46 |
-| `color-data-3` on `color-bg-surface` | 3.0:1 (1.4.11) | 5.48 | 7.61 |
-| `color-data-4` on `color-bg-surface` | 3.0:1 (1.4.11) | 6.98 | 5.54 |
-| `color-data-5` on `color-bg-surface` | 3.0:1 (1.4.11) | 6.04 | 5.52 |
-| `color-data-6` on `color-bg-surface` | 3.0:1 (1.4.11) | 5.36 | 8.09 |
+| `color-data-2` on `color-bg-surface` | 3.0:1 (1.4.11) | 3.31 | 9.61 |
+| `color-data-3` on `color-bg-surface` | 3.0:1 (1.4.11) | 7.48 | 4.05 |
+| `color-data-4` on `color-bg-surface` | 3.0:1 (1.4.11) | 3.36 | 6.64 |
+| `color-data-5` on `color-bg-surface` | 3.0:1 (1.4.11) | 3.27 | 9.34 |
+| `color-data-6` on `color-bg-surface` | 3.0:1 (1.4.11) | 6.65 | 4.05 |
 
 ## Space (4px grid)
 

@@ -56,7 +56,7 @@ Bars start at zero. Lines may use a non-zero baseline when the change is the poi
 
 ## Color
 
-- Categorical series: `color-data-1` to `color-data-6` in fixed order (palette: `references/data-palette.md`, every value 3:1 on surface in both modes). More than 6 series: group into "Other" or use small multiples.
+- Categorical series: `color-data-1` to `color-data-6` in fixed order (palette: `references/data-palette.md`). Every value is 3:1 on surface, every pair stays clearly distinct under simulated protanopia, deuteranopia and tritanopia, and each series keeps its hue across Light and Dark. More than 6 series: group into "Other" or use small multiples. Adding a 7th color or a brand palette means re-running the same check (`scripts/tokens.py` in the repo).
 - One series that matters: color it `color-data-1`, everything else `color-icon-muted` gray (still 3:1 on surface). Highlighting beats rainbow.
 - Sequential (low -> high): one hue, light to dark. Diverging (below/above a midpoint): two hues with a neutral middle.
 - Status colors (`color-text-success`, `-error`) only for good/bad meaning, never as series colors.

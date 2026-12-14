@@ -177,27 +177,27 @@
   },
   "color-data-2": {
     "$type": "color",
-    "$value": "{color.orange.700}",
+    "$value": "{color.chart.lavender.500}",
     "$description": "Chart series 2"
   },
   "color-data-3": {
     "$type": "color",
-    "$value": "{color.emerald.700}",
+    "$value": "{color.chart.magenta.700}",
     "$description": "Chart series 3"
   },
   "color-data-4": {
     "$type": "color",
-    "$value": "{color.purple.700}",
+    "$value": "{color.chart.gold.600}",
     "$description": "Chart series 4"
   },
   "color-data-5": {
     "$type": "color",
-    "$value": "{color.pink.700}",
+    "$value": "{color.chart.teal.600}",
     "$description": "Chart series 5"
   },
   "color-data-6": {
     "$type": "color",
-    "$value": "{color.cyan.700}",
+    "$value": "{color.chart.moss.700}",
     "$description": "Chart series 6"
   },
   "color-bg-overlay": {

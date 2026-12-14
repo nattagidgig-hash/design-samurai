@@ -19,6 +19,7 @@
 - Motion examples use the `motion` package (`motion/react`) and CSS-first techniques (@starting-style, View Transitions, scroll-driven animations).
 
 ### Fixed
+- Chart palette failed color vision deficiency: under deuteranopia `color-data-1` and `-4` were CIEDE2000 2.5 apart (Light) and 1.2 (Dark). Replaced with a searched palette (worst pair 13.2 or more under every simulation, hues matched across modes); `tokens.py` now enforces CIEDE2000 10 under protanopia, deuteranopia and tritanopia.
 - Eval run 2026-12-14 (14 cases, results in `evals/results/`): Dark `color-bg-disabled` collided with `color-bg-surface`; Thai minimum text size added to shared rules; naming migration step added; grader false positives fixed. `tokens.py` now rejects colliding state tokens; `design-system-pro/scripts/contrast.py` added.
 - Default tokens that failed WCAG AA: white text on the Dark primary fill (3.68:1), `color-icon-muted` (2.54:1), input border (1.47:1), status colors used as text (3.19-3.3:1). All required pairs now pass in both modes.
 - Component specs and examples no longer contain raw hex values, which contradicted the pack's own rule.

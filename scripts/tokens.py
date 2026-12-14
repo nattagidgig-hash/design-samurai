@@ -13,6 +13,7 @@ Generated files (never edit by hand):
   skills/dataviz-pro/references/data-palette.md
 """
 import json
+import math
 import pathlib
 import re
 import sys
@@ -79,6 +80,80 @@ SHADCN_MAP = [
     ("destructive", "color-bg-fill-danger"), ("destructive-foreground", "color-text-on-fill"),
     ("border", "color-border"), ("input", "color-border-input"), ("ring", "color-border-focus"),
 ] + [(f"chart-{i}", f"color-data-{i}") for i in range(1, 6)]
+
+
+# Color vision deficiency simulation (Machado, Oliveira and Fernandes 2009, severity 1.0, linear RGB)
+CVD = {
+    "protanopia": [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    "deuteranopia": [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+    "tritanopia": [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
+}
+CVD_MIN_DE = 10.0     # CIEDE2000 between any two series under each simulation
+NORMAL_MIN_DE = 20.0  # CIEDE2000 between any two series with typical vision
+
+
+def linear_rgb(hexv):
+    chans = [int(hexv[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in chans]
+
+
+def simulate(rgb, matrix):
+    return [min(1.0, max(0.0, sum(matrix[i][j] * rgb[j] for j in range(3)))) for i in range(3)]
+
+
+def to_lab(rgb):
+    r, g, b = rgb
+    x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+    return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
+
+
+def ciede2000(lab1, lab2):
+    L1, a1, b1 = lab1
+    L2, a2, b2 = lab2
+    cbar = (math.hypot(a1, b1) + math.hypot(a2, b2)) / 2
+    g = 0.5 * (1 - math.sqrt(cbar ** 7 / (cbar ** 7 + 25 ** 7)))
+    a1p, a2p = (1 + g) * a1, (1 + g) * a2
+    c1p, c2p = math.hypot(a1p, b1), math.hypot(a2p, b2)
+    h1 = math.degrees(math.atan2(b1, a1p)) % 360
+    h2 = math.degrees(math.atan2(b2, a2p)) % 360
+    dl, dc = L2 - L1, c2p - c1p
+    if c1p * c2p == 0:
+        dh = 0.0
+    elif abs(h2 - h1) <= 180:
+        dh = h2 - h1
+    else:
+        dh = h2 - h1 - 360 if h2 > h1 else h2 - h1 + 360
+    dhh = 2 * math.sqrt(c1p * c2p) * math.sin(math.radians(dh / 2))
+    lbar, cbarp = (L1 + L2) / 2, (c1p + c2p) / 2
+    if c1p * c2p == 0:
+        hbar = h1 + h2
+    elif abs(h1 - h2) <= 180:
+        hbar = (h1 + h2) / 2
+    else:
+        hbar = (h1 + h2 + 360) / 2 if h1 + h2 < 360 else (h1 + h2 - 360) / 2
+    t = (1 - 0.17 * math.cos(math.radians(hbar - 30)) + 0.24 * math.cos(math.radians(2 * hbar))
+         + 0.32 * math.cos(math.radians(3 * hbar + 6)) - 0.20 * math.cos(math.radians(4 * hbar - 63)))
+    dtheta = 30 * math.exp(-(((hbar - 275) / 25) ** 2))
+    rc = 2 * math.sqrt(cbarp ** 7 / (cbarp ** 7 + 25 ** 7))
+    sl = 1 + 0.015 * (lbar - 50) ** 2 / math.sqrt(20 + (lbar - 50) ** 2)
+    sc, sh = 1 + 0.045 * cbarp, 1 + 0.015 * cbarp * t
+    rt = -math.sin(math.radians(2 * dtheta)) * rc
+    return math.sqrt((dl / sl) ** 2 + (dc / sc) ** 2 + (dhh / sh) ** 2 + rt * (dc / sc) * (dhh / sh))
+
+
+def data_separation(modes):
+    """Smallest CIEDE2000 between any two data series, per mode and vision type."""
+    out = {}
+    for mode, toks in modes.items():
+        hexes = [toks[f"color-data-{i}"]["value"]["hex"] for i in range(1, 7)]
+        for vision in ["typical"] + list(CVD):
+            labs = [to_lab(linear_rgb(h) if vision == "typical" else simulate(linear_rgb(h), CVD[vision])) for h in hexes]
+            worst = min((ciede2000(labs[i], labs[j]), i + 1, j + 1) for i in range(6) for j in range(i + 1, 6))
+            out[(mode, vision)] = worst
+    return out
 
 
 def load(name):
@@ -150,6 +225,10 @@ def check(modes):
             r = ratio(toks[fg]["value"]["hex"], toks[bg]["value"]["hex"])
             if r + 1e-9 < need:
                 failures.append(f"{mode}: {fg} on {bg} = {r:.2f}:1, needs {need}:1 (WCAG {sc})")
+    for (mode, vision), (de, i, j) in data_separation(modes).items():
+        need = NORMAL_MIN_DE if vision == "typical" else CVD_MIN_DE
+        if de < need:
+            failures.append(f"{mode}/{vision}: color-data-{i} vs color-data-{j} CIEDE2000 {de:.1f}, needs {need}")
     if failures:
         print("Token check FAILED")
         print("\n".join("  " + f for f in failures))
@@ -256,8 +335,10 @@ def build_css(modes):
 
 def build_palette(modes):
     lines = [GENERATED, "", "# Data palette", "",
-             "Order is fixed: series 1 always gets color-data-1. Every value passes 3:1 against color-bg-surface (WCAG 1.4.11).",
-             "Color alone is never the only encoding: pair with direct labels, markers or patterns.", "",
+             "Order is fixed: series 1 always gets color-data-1. Every value passes 3:1 against color-bg-surface (WCAG 1.4.11),",
+             f"and every pair stays at least CIEDE2000 {CVD_MIN_DE:.0f} apart under simulated protanopia, deuteranopia and tritanopia",
+             "(Machado et al. 2009, full severity). Light and dark values of a series share a hue, so a series keeps its identity across modes.",
+             "Color alone is still never the only encoding: pair with direct labels, markers or patterns.", "",
              "| Token | Light | Dark | Contrast on surface (L / D) |", "| --- | --- | --- | --- |"]
     for i in range(1, 7):
         n = f"color-data-{i}"
@@ -265,6 +346,14 @@ def build_palette(modes):
         rl = ratio(lt, modes["light"]["color-bg-surface"]["value"]["hex"])
         rd = ratio(dk, modes["dark"]["color-bg-surface"]["value"]["hex"])
         lines.append(f"| `{n}` | {lt} | {dk} | {rl:.2f} / {rd:.2f} |")
+    lines += ["", "## Separation between series (smallest CIEDE2000 of any pair)", "",
+              "| Vision | Light | Dark | Target |", "| --- | --- | --- | --- |"]
+    sep = data_separation(modes)
+    for vision in ["typical"] + list(CVD):
+        need = NORMAL_MIN_DE if vision == "typical" else CVD_MIN_DE
+        l, d = sep[("light", vision)], sep[("dark", vision)]
+        lines.append(f"| {vision} | {l[0]:.1f} (data-{l[1]} / data-{l[2]}) | {d[0]:.1f} (data-{d[1]} / data-{d[2]}) | {need:.0f} |")
+    lines += ["", "Rule of thumb: CIEDE2000 around 2 is a just-noticeable difference; 10 and above reads as clearly different colors."]
     return "\n".join(lines) + "\n"
 
 

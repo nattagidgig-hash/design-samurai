@@ -2,14 +2,27 @@
 
 # Data palette
 
-Order is fixed: series 1 always gets color-data-1. Every value passes 3:1 against color-bg-surface (WCAG 1.4.11).
-Color alone is never the only encoding: pair with direct labels, markers or patterns.
+Order is fixed: series 1 always gets color-data-1. Every value passes 3:1 against color-bg-surface (WCAG 1.4.11),
+and every pair stays at least CIEDE2000 10 apart under simulated protanopia, deuteranopia and tritanopia
+(Machado et al. 2009, full severity). Light and dark values of a series share a hue, so a series keeps its identity across modes.
+Color alone is still never the only encoding: pair with direct labels, markers or patterns.
 
 | Token | Light | Dark | Contrast on surface (L / D) |
 | --- | --- | --- | --- |
 | `color-data-1` | #1D4ED8 | #60A5FA | 6.70 / 5.75 |
-| `color-data-2` | #C2410C | #FB923C | 5.18 / 6.46 |
-| `color-data-3` | #047857 | #34D399 | 5.48 / 7.61 |
-| `color-data-4` | #7E22CE | #C084FC | 6.98 / 5.54 |
-| `color-data-5` | #BE185D | #F472B6 | 6.04 / 5.52 |
-| `color-data-6` | #0E7490 | #22D3EE | 5.36 / 8.09 |
+| `color-data-2` | #A080C0 | #F8C0F0 | 3.31 / 9.61 |
+| `color-data-3` | #A00080 | #E84898 | 7.48 / 4.05 |
+| `color-data-4` | #A88838 | #E8A040 | 3.36 / 6.64 |
+| `color-data-5` | #00A090 | #38E8B8 | 3.27 / 9.34 |
+| `color-data-6` | #386810 | #709058 | 6.65 / 4.05 |
+
+## Separation between series (smallest CIEDE2000 of any pair)
+
+| Vision | Light | Dark | Target |
+| --- | --- | --- | --- |
+| typical | 26.2 (data-1 / data-2) | 25.7 (data-2 / data-3) | 20 |
+| protanopia | 14.1 (data-1 / data-3) | 13.2 (data-4 / data-6) | 10 |
+| deuteranopia | 13.4 (data-2 / data-5) | 17.4 (data-3 / data-5) | 10 |
+| tritanopia | 13.9 (data-2 / data-4) | 14.8 (data-1 / data-5) | 10 |
+
+Rule of thumb: CIEDE2000 around 2 is a just-noticeable difference; 10 and above reads as clearly different colors.

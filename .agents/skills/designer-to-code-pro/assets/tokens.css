@@ -41,11 +41,11 @@
   --ds-color-icon-muted: #64748B;
   --ds-color-icon-on-fill: #FFFFFF;
   --ds-color-data-1: #1D4ED8;
-  --ds-color-data-2: #C2410C;
-  --ds-color-data-3: #047857;
-  --ds-color-data-4: #7E22CE;
-  --ds-color-data-5: #BE185D;
-  --ds-color-data-6: #0E7490;
+  --ds-color-data-2: #A080C0;
+  --ds-color-data-3: #A00080;
+  --ds-color-data-4: #A88838;
+  --ds-color-data-5: #00A090;
+  --ds-color-data-6: #386810;
   --ds-color-bg-overlay: rgb(2 6 23 / 60%);
 }
 
@@ -87,11 +87,11 @@
   --ds-color-icon-muted: #94A3B8;
   --ds-color-icon-on-fill: #020617;
   --ds-color-data-1: #60A5FA;
-  --ds-color-data-2: #FB923C;
-  --ds-color-data-3: #34D399;
-  --ds-color-data-4: #C084FC;
-  --ds-color-data-5: #F472B6;
-  --ds-color-data-6: #22D3EE;
+  --ds-color-data-2: #F8C0F0;
+  --ds-color-data-3: #E84898;
+  --ds-color-data-4: #E8A040;
+  --ds-color-data-5: #38E8B8;
+  --ds-color-data-6: #709058;
   --ds-color-bg-overlay: rgb(2 6 23 / 70%);
 }
 
