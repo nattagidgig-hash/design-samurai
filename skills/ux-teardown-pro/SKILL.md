@@ -118,3 +118,4 @@ Output (Thai, abridged):
 - Full WCAG 2.2 audit -> accessibility-pro
 - Layout and responsive issues -> layout-pro
 - AI feature critique -> ai-ux-pro
+- Validate findings with real users -> ux-research-pro

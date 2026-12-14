@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `ux-research-pro`: method selection by question, behavioral screeners, PDPA consent, kreng jai mitigations for Thai sessions, interview and usability scripts, SUS and SEQ, survey sample sizes, synthesis and a one-page report.
+
 ## 2.0.0 - 2026-12-12
 
 ### Added

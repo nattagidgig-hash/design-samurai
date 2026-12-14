@@ -215,6 +215,24 @@
           "Table or summary alternative"
         ]
       }
+    ],
+    "ux-research-pro": [
+      {
+        "id": "uxr-1",
+        "prompt": "อยากรู้ว่าผู้ใช้จะสมัครสมาชิกผ่านแอปใหม่ได้ไหมก่อนปล่อย มีเวลา 2 สัปดาห์ ควรทำรีเสิร์ชแบบไหน",
+        "require_text": [
+          "usability"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Ties the study to a release decision",
+          "Moderated usability test with about 5 per round and iteration",
+          "Tasks written as goals without UI labels",
+          "Screener excludes UX/marketing professionals",
+          "PDPA consent and kreng jai mitigation",
+          "States what the method cannot measure"
+        ]
+      }
     ]
   }
 }

@@ -20,6 +20,7 @@ Agent Skills pack สำหรับงานออกแบบ UX/UI ตั้�
 | `ai-ux-pro` | ออกแบบฟีเจอร์ AI: แชต, copilot, agent, streaming, citation, ขั้นตอนให้ผู้ใช้อนุมัติ |
 | `layout-pro` | Grid, breakpoint, container query, fluid type, safe area, layout ของ dashboard |
 | `dataviz-pro` | เลือกชนิดกราฟ, สีของข้อมูล, KPI card, dashboard ที่อ่านได้ในไม่กี่วินาที |
+| `ux-research-pro` | วางแผนรีเสิร์ช, screener, สคริปต์ usability test, แบบสอบถาม, สรุป insight ให้เหมาะกับผู้ใช้ไทย |
 
 ## สิ่งที่มาพร้อมแพ็ก
 
@@ -58,7 +59,7 @@ cd design-samurai
 7. `accessibility-pro` ตรวจ WCAG 2.2 AA
 8. `designer-to-code-pro` แปลงเป็นโค้ด
 
-`ai-ux-pro` และ `dataviz-pro` ใช้เมื่องานมีฟีเจอร์ AI หรือมีกราฟ/dashboard
+`ai-ux-pro` และ `dataviz-pro` ใช้เมื่องานมีฟีเจอร์ AI หรือมีกราฟ/dashboard ส่วน `ux-research-pro` ใช้ก่อนออกแบบ (หาโจทย์) และหลังทำ prototype (ทดสอบกับผู้ใช้จริง)
 
 ## กฎของซามูไร
 

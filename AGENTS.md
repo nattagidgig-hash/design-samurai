@@ -20,6 +20,7 @@ Source of truth: `skills/<name>/SKILL.md`, with depth in `skills/<name>/referenc
 | `ai-ux-pro` | AI features: chat, copilot, agents, streaming, citations, approvals |
 | `layout-pro` | Grids, breakpoints, container queries, fluid type |
 | `dataviz-pro` | Chart choice, data colors, KPI cards, dashboards |
+| `ux-research-pro` | Research plans, screeners, interview and usability scripts, surveys, synthesis |
 
 If your tool does not load skills natively, say: "Use skill design-system-pro from skills/design-system-pro/SKILL.md" and give the task.
 
