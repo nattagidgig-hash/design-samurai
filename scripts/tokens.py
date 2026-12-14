@@ -130,18 +130,31 @@ def ratio(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
+# Tokens that must never resolve to the same value in a mode (states must stay distinguishable)
+DISTINCT = [
+    ("color-bg-disabled", "color-bg"), ("color-bg-disabled", "color-bg-surface"),
+    ("color-bg-surface-hover", "color-bg-surface"), ("color-bg-fill-hover", "color-bg-fill"),
+    ("color-bg-fill-active", "color-bg-fill-hover"), ("color-bg-fill-secondary-hover", "color-bg-fill-secondary"),
+    ("color-bg-fill-danger-hover", "color-bg-fill-danger"), ("color-text-muted", "color-text"),
+]
+
+
 def check(modes):
     failures = []
+    for mode, toks in modes.items():
+        for a, b in DISTINCT:
+            if toks[a]["value"]["hex"] == toks[b]["value"]["hex"]:
+                failures.append(f"{mode}: {a} equals {b} ({toks[a]['value']['hex']}); states would be indistinguishable")
     for mode, toks in modes.items():
         for fg, bg, need, sc in PAIRS:
             r = ratio(toks[fg]["value"]["hex"], toks[bg]["value"]["hex"])
             if r + 1e-9 < need:
                 failures.append(f"{mode}: {fg} on {bg} = {r:.2f}:1, needs {need}:1 (WCAG {sc})")
     if failures:
-        print("Contrast check FAILED")
+        print("Token check FAILED")
         print("\n".join("  " + f for f in failures))
         return False
-    print(f"Contrast check passed: {len(PAIRS)} pairs x 2 modes")
+    print(f"Contrast check passed: {len(PAIRS)} pairs x 2 modes; {len(DISTINCT)} distinct-state pairs")
     return True
 
 

@@ -33,6 +33,7 @@ Hard rules
 - No emoji in UI, copy, docs, code or answers. Icons: Lucide by default (one set per product). Icon size = font size + 2px, stroke 1.5px at 16px and 2px at 20px and above.
 - Names follow `Base / Purpose / Size / State`. Never `Button-final-v2`, `Blue Button`, `Home Button`.
 - Contrast: text 4.5:1, large text (24px, or 18.66px bold) 3:1, UI boundaries, icons and focus indicators 3:1.
+- Thai text: minimum 14px for any UI label or caption, 16px for body; line height 1.7 body, 1.45 headings and controls. 12-13px is for Latin labels and numerals only.
 - Every interactive spec covers Default, Hover, Focus-visible, Active, Disabled, plus Loading, Error or Selected where they apply.
 - If the task belongs to another Samurai skill, say which one and why. Never switch silently.
 <!-- samurai-rules:end -->
@@ -89,9 +90,9 @@ Non-color scales (full values in `references/token-tables.md`):
    | Off-grid spacing | 13, 15, 18px | Medium | Snap to 12, 16, 20 |
    | Missing states | No Focus-visible, no Error | High | Add to Core 5 |
 
-3. **Brand mapping.** If the user has a brand color, place it on a ramp (50-950) and choose the step for `color-bg-fill` that passes 4.5:1 with `color-text-on-fill` in both modes. If none passes with white, switch `color-text-on-fill` to the dark end of the ramp for that mode (the default set does this in Dark). Report the ratio, do not assert it. Use `python3 scripts/tokens.py check` from the repo when available.
+3. **Brand mapping.** If the user has a brand color, place it on a ramp (50-950) and choose the step for `color-bg-fill` that passes 4.5:1 with `color-text-on-fill` in both modes. If none passes with white, switch `color-text-on-fill` to the dark end of the ramp for that mode (the default set does this in Dark). Report the ratio, do not assert it: compute it with `scripts/contrast.py` (ships with this skill, any pair) and, inside the Design Samurai repo, `python3 scripts/tokens.py check` for the full set.
 4. **Token tables.** Output the semantic color table (Token / Light / Dark / Job) and the non-color scales. Hex appears only here.
-5. **Naming.** State the convention, then rename 8-10 real layers from the audit.
+5. **Naming.** State the convention, then rename 8-10 real layers from the audit. Always include the migration: old names stay as aliases (or a deprecated page) for one release, swaps happen with Figma's swap-instance across files, and code references are updated in the same release.
 
    | Before | After | Reason |
    | --- | --- | --- |

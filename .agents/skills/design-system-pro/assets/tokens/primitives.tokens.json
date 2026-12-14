@@ -134,6 +134,18 @@
           "hex": "#1E293B"
         }
       },
+      "850": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0902,
+            0.1255,
+            0.1961
+          ],
+          "hex": "#172032"
+        }
+      },
       "900": {
         "$type": "color",
         "$value": {

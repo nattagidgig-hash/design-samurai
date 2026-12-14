@@ -19,6 +19,7 @@
 - Motion examples use the `motion` package (`motion/react`) and CSS-first techniques (@starting-style, View Transitions, scroll-driven animations).
 
 ### Fixed
+- Eval run 2026-12-14 (14 cases, results in `evals/results/`): Dark `color-bg-disabled` collided with `color-bg-surface`; Thai minimum text size added to shared rules; naming migration step added; grader false positives fixed. `tokens.py` now rejects colliding state tokens; `design-system-pro/scripts/contrast.py` added.
 - Default tokens that failed WCAG AA: white text on the Dark primary fill (3.68:1), `color-icon-muted` (2.54:1), input border (1.47:1), status colors used as text (3.19-3.3:1). All required pairs now pass in both modes.
 - Component specs and examples no longer contain raw hex values, which contradicted the pack's own rule.
 - `install.sh` nested a second copy inside each skill folder on reinstall and hid errors with `|| true`. It now replaces folders cleanly and supports `--only`, `--project`, `--uninstall`, `--dry-run`.

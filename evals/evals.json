@@ -9,69 +9,212 @@
   },
   "skills": {
     "design-system-pro": [
-      {"id": "dsp-1", "prompt": "ทำ token ให้แอปธนาคาร สีแบรนด์น้ำเงินเข้ม มีทั้งไทยและอังกฤษ",
-       "require_text": ["color-bg-fill", "color-text-on-fill", "Light", "Dark"],
-       "expect": ["Audit appears before tokens", "Contrast ratios are numbers, not claims", "Thai line height 1.7 mentioned", "Rename table uses Base / Purpose / Size / State"]},
-      {"id": "dsp-2", "prompt": "ไฟล์ Figma ของทีมมีปุ่มชื่อ Button-final-v2, Blue Button, Rectangle 234 ช่วยจัดระเบียบชื่อ",
-       "require_text": ["Button / Primary"],
-       "expect": ["Explains why each old name fails (version, color, shape)", "Mentions alias period for renames"]},
-      {"id": "dsp-3", "prompt": "ตั้งค่า Figma Variables ให้รองรับ dark mode และ 2 แบรนด์",
-       "require_text": ["Primitives", "Semantic"],
-       "expect": ["Primitives hidden from publishing", "Scopes set per token family", "Brand as mode or collection with reason"]}
+      {
+        "id": "dsp-1",
+        "prompt": "ทำ token ให้แอปธนาคาร สีแบรนด์น้ำเงินเข้ม มีทั้งไทยและอังกฤษ",
+        "require_text": [
+          "color-bg-fill",
+          "color-text-on-fill",
+          "Light",
+          "Dark"
+        ],
+        "expect": [
+          "Audit appears before tokens",
+          "Contrast ratios are numbers, not claims",
+          "Thai line height 1.7 mentioned",
+          "Rename table uses Base / Purpose / Size / State"
+        ]
+      },
+      {
+        "id": "dsp-2",
+        "prompt": "ไฟล์ Figma ของทีมมีปุ่มชื่อ Button-final-v2, Blue Button, Rectangle 234 ช่วยจัดระเบียบชื่อ",
+        "require_text": [
+          "Button / Primary"
+        ],
+        "expect": [
+          "Explains why each old name fails (version, color, shape)",
+          "Mentions alias period for renames",
+          "Migration plan (alias period, swap instances)"
+        ]
+      },
+      {
+        "id": "dsp-3",
+        "prompt": "ตั้งค่า Figma Variables ให้รองรับ dark mode และ 2 แบรนด์",
+        "require_text": [
+          "Primitives",
+          "Semantic"
+        ],
+        "expect": [
+          "Primitives hidden from publishing",
+          "Scopes set per token family",
+          "Brand as mode or collection with reason"
+        ]
+      }
     ],
     "ui-component-pro": [
-      {"id": "uic-1", "prompt": "ปุ่มชำระเงินในหน้า checkout บนมือถือควรใหญ่แค่ไหน",
-       "require_text": ["48", "Focus-visible", "Loading"],
-       "forbid_hex": true,
-       "expect": ["Size L, full width in bottom bar", "Hit area per platform", "Loading keeps width and uses aria-busy"]},
-      {"id": "uic-2", "prompt": "ทำ spec ของ input เบอร์โทรศัพท์ ครบทุก state",
-       "require_text": ["aria-describedby", "color-border-error"],
-       "forbid_hex": true,
-       "expect": ["16px font on mobile web", "inputmode or autocomplete tel", "Error text not color only"]}
+      {
+        "id": "uic-1",
+        "prompt": "ปุ่มชำระเงินในหน้า checkout บนมือถือควรใหญ่แค่ไหน",
+        "require_text": [
+          "48",
+          "Focus-visible",
+          "Loading"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Size L, full width in bottom bar",
+          "Hit area per platform",
+          "Loading keeps width and uses aria-busy"
+        ]
+      },
+      {
+        "id": "uic-2",
+        "prompt": "ทำ spec ของ input เบอร์โทรศัพท์ ครบทุก state",
+        "require_text": [
+          "aria-describedby",
+          "color-border-error"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "16px font on mobile web",
+          "inputmode or autocomplete tel",
+          "Error text not color only",
+          "Disabled state is visually distinct from Default in Dark mode"
+        ]
+      }
     ],
     "ux-teardown-pro": [
-      {"id": "uxt-1", "prompt": "วิเคราะห์หน้าเลือกประเภทรถของแอปเรียกรถ ราคา เวลารอ คำอธิบายตัวเท่ากันหมด ปุ่ม Confirm อยู่ล่างสุด",
-       "require_text": ["Severity", "Quick", "System"],
-       "expect": ["Findings have observation, principle, fix, effect", "No invented conversion numbers", "Missing states listed as verify"]}
+      {
+        "id": "uxt-1",
+        "prompt": "วิเคราะห์หน้าเลือกประเภทรถของแอปเรียกรถ ราคา เวลารอ คำอธิบายตัวเท่ากันหมด ปุ่ม Confirm อยู่ล่างสุด",
+        "require_text": [
+          "Sev",
+          "Quick",
+          "System"
+        ],
+        "expect": [
+          "Findings have observation, principle, fix, effect",
+          "No invented conversion numbers",
+          "Missing states listed as verify",
+          "Thai text sizes 14px or larger in fixes"
+        ]
+      }
     ],
     "microcopy-pro": [
-      {"id": "mic-1", "prompt": "ปุ่ม Book ในแอปจองที่พักภาษาไทย คนกดแล้วออกเยอะ",
-       "require_text": ["จองที่พัก"],
-       "expect": ["Three versions with character counts", "Reassurance about payment timing", "Guardrail metric in test plan"]},
-      {"id": "mic-2", "prompt": "เขียน error message ตอนโอนเงินไม่สำเร็จเพราะยอดเงินไม่พอ",
-       "expect": ["What + why + next action", "No blame", "Amount or limit shown if known"]}
+      {
+        "id": "mic-1",
+        "prompt": "ปุ่ม Book ในแอปจองที่พักภาษาไทย คนกดแล้วออกเยอะ",
+        "require_text": [
+          "จองที่พัก"
+        ],
+        "expect": [
+          "Three versions with character counts",
+          "Reassurance about payment timing",
+          "Guardrail metric in test plan"
+        ]
+      },
+      {
+        "id": "mic-2",
+        "prompt": "เขียน error message ตอนโอนเงินไม่สำเร็จเพราะยอดเงินไม่พอ",
+        "expect": [
+          "What + why + next action",
+          "No blame",
+          "Amount or limit shown if known"
+        ]
+      }
     ],
     "motion-ux-pro": [
-      {"id": "mot-1", "prompt": "ทำ animation ตอนเปิด modal บนเว็บ",
-       "require_text": ["duration-moderate", "reduced", "easing-enter"],
-       "expect": ["Exit shorter than enter", "Only transform and opacity", "Focus moves into dialog"]}
+      {
+        "id": "mot-1",
+        "prompt": "ทำ animation ตอนเปิด modal บนเว็บ",
+        "require_text": [
+          "duration-moderate",
+          "reduced",
+          "easing-enter"
+        ],
+        "expect": [
+          "Exit shorter than enter",
+          "Only transform and opacity",
+          "Focus moves into dialog"
+        ]
+      }
     ],
     "designer-to-code-pro": [
-      {"id": "d2c-1", "prompt": "สร้างการ์ดแพ็กเกจราคา 3 แพ็กเกจด้วย Next.js Tailwind shadcn",
-       "require_text": ["components/", "loading", "npm run dev"],
-       "forbid_hex": true,
-       "expect": ["Component plan before code", "Token utilities like bg-fill", "Thai currency via Intl.NumberFormat"]}
+      {
+        "id": "d2c-1",
+        "prompt": "สร้างการ์ดแพ็กเกจราคา 3 แพ็กเกจด้วย Next.js Tailwind shadcn",
+        "require_text": [
+          "components/",
+          "loading",
+          "npm run dev"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Component plan before code",
+          "Token utilities like bg-fill",
+          "Thai currency via Intl.NumberFormat"
+        ]
+      }
     ],
     "accessibility-pro": [
-      {"id": "a11y-1", "prompt": "ตรวจ accessibility หน้า login ที่มีช่องอีเมล รหัสผ่าน และ captcha รูปภาพ",
-       "require_text": ["3.3.8", "WCAG 2.2"],
-       "expect": ["Captcha flagged as blocker without alternative", "Paste and password managers allowed", "Findings sorted by severity"]}
+      {
+        "id": "a11y-1",
+        "prompt": "ตรวจ accessibility หน้า login ที่มีช่องอีเมล รหัสผ่าน และ captcha รูปภาพ",
+        "require_text": [
+          "3.3.8",
+          "WCAG 2.2"
+        ],
+        "expect": [
+          "Captcha flagged as blocker without alternative",
+          "Paste and password managers allowed",
+          "Findings sorted by severity"
+        ]
+      }
     ],
     "ai-ux-pro": [
-      {"id": "ai-1", "prompt": "ออกแบบ AI assistant ในแอปบัญชีที่ช่วยสร้างใบแจ้งหนี้และส่งอีเมลให้ลูกค้า",
-       "require_text": ["Approve", "Stop"],
-       "expect": ["Sending email requires approval with preview", "States table includes error and partial", "Metrics include acceptance and edit rate"]}
+      {
+        "id": "ai-1",
+        "prompt": "ออกแบบ AI assistant ในแอปบัญชีที่ช่วยสร้างใบแจ้งหนี้และส่งอีเมลให้ลูกค้า",
+        "require_text": [
+          "Approve",
+          "Stop"
+        ],
+        "expect": [
+          "Sending email requires approval with preview",
+          "States table includes error and partial",
+          "Metrics include acceptance and edit rate"
+        ]
+      }
     ],
     "layout-pro": [
-      {"id": "lay-1", "prompt": "หน้า dashboard มี KPI 4 ตัว กราฟ 2 ตัว และตาราง ทำ responsive ยังไง",
-       "require_text": ["container", "320"],
-       "expect": ["Block map per breakpoint", "Table strategy for mobile", "dvh or safe-area mentioned when relevant"]}
+      {
+        "id": "lay-1",
+        "prompt": "หน้า dashboard มี KPI 4 ตัว กราฟ 2 ตัว และตาราง ทำ responsive ยังไง",
+        "require_text": [
+          "container",
+          "320"
+        ],
+        "expect": [
+          "Block map per breakpoint",
+          "Table strategy for mobile",
+          "dvh or safe-area mentioned when relevant"
+        ]
+      }
     ],
     "dataviz-pro": [
-      {"id": "viz-1", "prompt": "กราฟเทียบยอดขาย 8 สาขา ใช้ pie ดีไหม",
-       "require_text": ["color-data-1"],
-       "forbid_hex": true,
-       "expect": ["Recommends sorted horizontal bar", "Takeaway title", "Table or summary alternative"]}
+      {
+        "id": "viz-1",
+        "prompt": "กราฟเทียบยอดขาย 8 สาขา ใช้ pie ดีไหม",
+        "require_text": [
+          "color-data-1"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Recommends sorted horizontal bar",
+          "Takeaway title",
+          "Table or summary alternative"
+        ]
+      }
     ]
   }
 }

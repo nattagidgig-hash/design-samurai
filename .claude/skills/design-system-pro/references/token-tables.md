@@ -21,7 +21,7 @@ Hex values appear in this file and in the JSON only. Specs and code reference to
 | `color-bg-fill-secondary-hover` | #E2E8F0 | #475569 | gray.200 / gray.600 | Secondary hover |
 | `color-bg-fill-danger` | #DC2626 | #F87171 | red.600 / red.400 | Destructive button fill |
 | `color-bg-fill-danger-hover` | #B91C1C | #FCA5A5 | red.700 / red.300 | Destructive hover |
-| `color-bg-disabled` | #F1F5F9 | #1E293B | gray.100 / gray.800 | Disabled control fill |
+| `color-bg-disabled` | #F1F5F9 | #172032 | gray.100 / gray.850 | Disabled control fill |
 | `color-bg-success` | #F0FDF4 | #052E16 | green.50 / green.950 | Success banner, toast |
 | `color-bg-warning` | #FFFBEB | #451A03 | amber.50 / amber.950 | Warning banner |
 | `color-bg-error` | #FEF2F2 | #450A0A | red.50 / red.950 | Error banner, invalid field background |
