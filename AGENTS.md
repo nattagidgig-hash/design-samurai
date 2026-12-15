@@ -1,29 +1,37 @@
-# AGENTS.md - For Codex, Antigravity, Cursor, Copilot, Gemini CLI, Hermes
+# AGENTS.md - Design Samurai
 
-This repo is Design Samurai - a universal Agent Skills pack. It follows the open Agent Skills standard (agentskills.io).
+Instructions for any coding or design agent working in this repository (Claude Code, Codex, Cursor, Copilot, Gemini CLI / Antigravity, Hermes).
 
-Tagline: One Skill. One Cut. One Ship.
+Design Samurai is an Agent Skills pack (agentskills.io standard). Tagline: One Skill. One Cut. One Ship.
 
-## Available Skills
+## Skills
 
-All skills live in `skills/<name>/SKILL.md` as the single source of truth.
+Source of truth: `skills/<name>/SKILL.md`, with depth in `skills/<name>/references/` and files in `skills/<name>/assets/`. `.claude/skills/` and `.agents/skills/` are generated mirrors; never edit them directly.
 
-- `design-system-pro` - Design System + Semantic Tokens + Naming. Start here.
-- `ux-teardown-pro` - Teardown real UI (Visual Anchoring, Visual Hierarchy, Scrollable Flow)
-- `microcopy-pro` - Microcopy + CTA (Reserve vs Book)
-- `ui-component-pro` - Button / Component Size + State + WCAG
-- `motion-ux-pro` - Motion that is UX, not decoration
-- `designer-to-code-pro` - Figma to Code with AI (Tailwind + ShadCN + Next.js)
+| Skill | Job |
+| --- | --- |
+| `design-system-pro` | Tokens (DTCG), modes, naming, core components, Thai typography, governance. Start here |
+| `ui-component-pro` | Component specs: size, states, tokens per part, keyboard, ARIA |
+| `ux-teardown-pro` | Evidence-based critique with severity and three fix levels |
+| `microcopy-pro` | UI copy in Thai and English, three versions and a test plan |
+| `motion-ux-pro` | Motion specs with tokens, reduced motion and code |
+| `designer-to-code-pro` | Next.js + Tailwind v4 + shadcn/ui from designs; AI tool prompts; Figma MCP |
+| `accessibility-pro` | WCAG 2.2 AA audits and fixes |
+| `ai-ux-pro` | AI features: chat, copilot, agents, streaming, citations, approvals |
+| `layout-pro` | Grids, breakpoints, container queries, fluid type |
+| `dataviz-pro` | Chart choice, data colors, KPI cards, dashboards |
+| `ux-research-pro` | Research plans, screeners, interview and usability scripts, surveys, synthesis |
 
-## How to Use
+If your tool does not load skills natively, say: "Use skill design-system-pro from skills/design-system-pro/SKILL.md" and give the task.
 
-If your tool supports skills natively, it will auto-discover them from `.agents/skills/` or `.claude/skills/`.
-If not, say: "Use skill design-system-pro from skills/design-system-pro/SKILL.md" and paste the task.
+## Rules for answers
 
-## Rules for All Agents - Design Samurai Rules
+The shared rules in `shared/samurai-rules.md` apply to every skill. In short: answer in Thai when the user writes Thai with component, token and code names in English; every claim carries a number, token, WCAG criterion or named source; no raw hex outside token tables; no emoji; Lucide icons; names follow `Base / Purpose / Size / State`; name the other skill when a task belongs to it.
 
-- Answer in Thai when user speaks Thai, keep component names in English.
-- Always output Tokens Table + Naming + Checklist, never just theory.
-- Never use raw Hex. Never name components like Button-final-v2.
-- Never use Emoji in UI, copy, docs, or code. Use Lucide Icons only. Icon = Font + 2px, Stroke 1.5-2.
-- If task needs another skill, say which one and why, do not silently switch.
+## Rules for changing this repo
+
+- Edit `shared/samurai-rules.md` for rules that apply to all skills, then run `python3 scripts/sync.py`. Never edit the block between `samurai-rules:start` and `samurai-rules:end` inside a SKILL.md by hand.
+- Edit token values only in `skills/design-system-pro/assets/tokens/*.tokens.json`, then run `python3 scripts/tokens.py build`. Generated files say so in their header.
+- Keep each SKILL.md under 300 lines; move detail to `references/`.
+- Frontmatter stays in English and includes at least two quoted Thai trigger phrases in `description`.
+- Before committing: `python3 scripts/tokens.py check-generated && python3 scripts/sync.py --check && python3 scripts/lint.py`.
