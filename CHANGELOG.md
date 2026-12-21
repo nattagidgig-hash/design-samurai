@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `i18n-theme-pro`: language (TH/EN, extensible) and Light/Dark switching for existing sites in any stack. Ships a tested vanilla JS kit (head init without theme flash, runtime, switchers, token CSS), a dictionary checker, Playwright acceptance tests for 4 states x 6 widths plus storage-blocked, JavaScript-off and file:// export cases, recipes for Astro, Next.js, Vue and Svelte, and a reusable Thai brief. CI builds the demo and runs the tests.
+- `scripts/sync.py` skips `dist`, `node_modules` and `test-results` when mirroring.
 - `ux-research-pro`: method selection by question, behavioral screeners, PDPA consent, kreng jai mitigations for Thai sessions, interview and usability scripts, SUS and SEQ, survey sample sizes, synthesis and a one-page report.
 
 ## 2.0.0 - 2026-12-12

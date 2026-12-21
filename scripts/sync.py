@@ -18,10 +18,14 @@ BLOCK = re.compile(r"<!-- samurai-rules:start -->.*?<!-- samurai-rules:end -->",
 INJECTED = f"<!-- samurai-rules:start -->\n{RULES}\n<!-- samurai-rules:end -->"
 
 
+# Build output and installs inside skill assets (e.g. the i18n-theme-pro demo) are never mirrored.
+IGNORE = ["dist", "node_modules", "test-results", ".DS_Store"]
+
+
 def dirs_equal(a: pathlib.Path, b: pathlib.Path) -> bool:
     if not b.exists():
         return False
-    cmp = filecmp.dircmp(a, b)
+    cmp = filecmp.dircmp(a, b, ignore=IGNORE)
     if cmp.left_only or cmp.right_only or cmp.diff_files or cmp.funny_files:
         return False
     _, mismatch, errors = filecmp.cmpfiles(a, b, cmp.common_files, shallow=False)
@@ -58,7 +62,7 @@ def main() -> int:
                 else:
                     if target.exists():
                         shutil.rmtree(target)
-                    shutil.copytree(d, target)
+                    shutil.copytree(d, target, ignore=shutil.ignore_patterns(*IGNORE))
         if mirror.exists():
             for extra in mirror.iterdir():
                 if extra.is_dir() and extra.name not in names:

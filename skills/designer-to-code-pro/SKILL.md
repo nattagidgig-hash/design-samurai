@@ -157,3 +157,4 @@ export function PricingCard({ plan, highlighted = false }: { plan: Plan; highlig
 - Charts -> dataviz-pro
 - AI features (streaming, chat) -> ai-ux-pro
 - Accessibility audit of the built page -> accessibility-pro
+- Language switcher or dark mode on an existing site -> i18n-theme-pro

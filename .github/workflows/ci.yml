@@ -29,3 +29,24 @@ jobs:
           ./install.sh --only claude
           test ! -d "$HOME/.claude/skills/design-system-pro/design-system-pro"
           test -f "$HOME/.claude/skills/design-system-pro/assets/tokens.css"
+
+  i18n-theme-kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build the single-file demo
+        run: node skills/i18n-theme-pro/assets/kit/demo/build.mjs
+      - name: Dictionary check
+        working-directory: skills/i18n-theme-pro/assets/kit
+        run: node check-i18n.mjs --dict demo/i18n --default th --src demo/index.src.html --src switchers.html
+      - name: Acceptance tests on the exported file (file://)
+        run: |
+          mkdir -p "$RUNNER_TEMP/kit" && cd "$RUNNER_TEMP/kit"
+          npm init -y > /dev/null
+          npm i -D @playwright/test@1.63.0
+          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/skills/i18n-theme-pro/assets/kit/prefs.spec.ts" .
+          PREFS_URL="file://$GITHUB_WORKSPACE/skills/i18n-theme-pro/assets/kit/demo/dist/index.html" npx playwright test --trace off

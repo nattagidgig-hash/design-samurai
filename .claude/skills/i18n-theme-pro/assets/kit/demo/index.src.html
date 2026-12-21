@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Demo source. Text lives in i18n/*.json; build.mjs renders Thai into this file at build time,
+  inlines tokens, kit CSS and JS and the dictionaries, and writes one offline file: dist/index.html.
+  Elements with data-i18n are left empty here on purpose.
+-->
+<html lang="th" data-default-lang="th" data-langs="th,en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- inline:init -->
+  <title data-i18n="meta.title"></title>
+  <meta name="description" data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="white" data-theme-color-var="--ds-color-bg">
+  <!-- inline:css -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--ds-color-bg);
+      color: var(--ds-color-text);
+      font-family: "IBM Plex Sans Thai", "Noto Sans Thai", "Sarabun", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { line-height: 1.45; margin: 0 0 12px; }
+    a { color: var(--ds-color-text-link); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 8px; z-index: 10; padding: 8px 12px; background: var(--ds-color-bg-surface-raised); }
+
+    .header { position: sticky; top: 0; z-index: 5; background: var(--ds-color-bg); border-bottom: 1px solid var(--ds-color-border); }
+    .header .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+    .logo { font-weight: 700; font-size: 18px; color: var(--ds-color-text); text-decoration: none; white-space: nowrap; margin-right: auto; }
+    .nav { display: none; gap: 4px; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ds-color-text); text-decoration: none; border-radius: var(--ds-radius-md); }
+    .nav a:hover { background: var(--ds-color-bg-surface-hover); }
+    @media (min-width: 900px) { .nav { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
+      border: 0; border-radius: var(--ds-radius-md); font: inherit; font-weight: 600; line-height: 1.45; cursor: pointer; text-decoration: none;
+      background: var(--ds-color-bg-fill); color: var(--ds-color-text-on-fill);
+    }
+    .btn:hover { background: var(--ds-color-bg-fill-hover); }
+    .btn:active { background: var(--ds-color-bg-fill-active); }
+    .btn--secondary { background: var(--ds-color-bg-fill-secondary); color: var(--ds-color-text); }
+    .btn--secondary:hover { background: var(--ds-color-bg-fill-secondary-hover); }
+    :focus-visible { outline: 2px solid var(--ds-color-border-focus); outline-offset: 2px; }
+
+    section { padding: 48px 0; }
+    .hero .wrap { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .hero .wrap { grid-template-columns: 1.2fr 1fr; } }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); }
+    .lead { color: var(--ds-color-text-muted); font-size: 18px; }
+    .hero img { width: 100%; height: auto; border-radius: var(--ds-radius-lg); display: block; }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .card { background: var(--ds-color-bg-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); padding: 20px; }
+    .card p { color: var(--ds-color-text-muted); margin: 0; }
+    .price { font-size: 28px; font-weight: 700; margin: 8px 0 0; color: var(--ds-color-text); }
+    .price small { font-size: 14px; font-weight: 400; color: var(--ds-color-text-muted); }
+
+    details { border-bottom: 1px solid var(--ds-color-border); padding: 12px 0; }
+    summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+    details p { color: var(--ds-color-text-muted); margin: 0; }
+
+    form { display: grid; gap: 16px; max-width: 480px; }
+    label { font-weight: 600; display: block; margin-bottom: 4px; }
+    input, select {
+      width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; line-height: 1.45;
+      color: var(--ds-color-text); background: var(--ds-color-bg-surface);
+      border: 1px solid var(--ds-color-border-input); border-radius: var(--ds-radius-md);
+    }
+    input[aria-invalid="true"] { border-color: var(--ds-color-border-error); }
+    .error { color: var(--ds-color-text-error); font-size: 14px; margin: 4px 0 0; min-height: 0; }
+    .error:empty { display: none; }
+    .summary { white-space: pre-wrap; background: var(--ds-color-bg-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); padding: 12px; margin: 0; font: inherit; }
+    .status { color: var(--ds-color-text-success); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    footer { border-top: 1px solid var(--ds-color-border); padding: 24px 0; color: var(--ds-color-text-muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="a11y.skip"></a>
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="#main">Baan Mai</a>
+      <nav class="nav" data-i18n-attr="aria-label:a11y.mainNav">
+        <a href="#beans" data-i18n="nav.beans"></a>
+        <a href="#pricing" data-i18n="nav.pricing"></a>
+        <a href="#faq" data-i18n="nav.faq"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
+      </nav>
+      <!-- inline:switchers -->
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1 data-i18n="hero.title"></h1>
+          <p class="lead" data-i18n="hero.lead"></p>
+          <a class="btn" href="#pricing" data-i18n="hero.cta"></a>
+        </div>
+        <img width="480" height="320" data-i18n-attr="alt:hero.imageAlt"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' fill='rgb(120 84 56)'/%3E%3Crect x='70' y='60' width='150' height='210' rx='12' fill='rgb(196 160 120)'/%3E%3Ccircle cx='330' cy='200' r='70' fill='rgb(40 26 18)'/%3E%3Ccircle cx='330' cy='200' r='54' fill='rgb(70 44 28)'/%3E%3C/svg%3E">
+      </div>
+    </section>
+
+    <section id="beans">
+      <div class="wrap">
+        <h2 data-i18n="beans.title"></h2>
+        <div class="grid">
+          <article class="card"><h3 data-i18n="beans.light.name"></h3><p data-i18n="beans.light.note"></p></article>
+          <article class="card"><h3 data-i18n="beans.medium.name"></h3><p data-i18n="beans.medium.note"></p></article>
+          <article class="card"><h3 data-i18n="beans.dark.name"></h3><p data-i18n="beans.dark.note"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2 data-i18n="pricing.title"></h2>
+        <div class="grid">
+          <article class="card">
+            <h3 data-i18n="pricing.starter.name"></h3>
+            <p data-i18n="pricing.starter.detail"></p>
+            <p class="price">฿390 <small data-i18n="pricing.perMonth"></small></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="pricing.regular.name"></h3>
+            <p data-i18n="pricing.regular.detail"></p>
+            <p class="price">฿690 <small data-i18n="pricing.perMonth"></small></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2 data-i18n="faq.title"></h2>
+        <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+        <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2 data-i18n="contact.title"></h2>
+        <p class="lead" data-i18n="contact.lead"></p>
+        <form id="order" novalidate>
+          <div>
+            <label for="name" data-i18n="contact.name"></label>
+            <input id="name" name="name" autocomplete="name" data-i18n-attr="placeholder:contact.namePh" aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div>
+            <label for="phone" data-i18n="contact.phone"></label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" data-i18n-attr="placeholder:contact.phonePh" aria-describedby="phone-error">
+            <p class="error" id="phone-error"></p>
+          </div>
+          <div>
+            <label for="plan" data-i18n="contact.plan"></label>
+            <select id="plan" name="plan">
+              <option value="starter" data-i18n="contact.planStarter"></option>
+              <option value="regular" data-i18n="contact.planRegular"></option>
+            </select>
+          </div>
+          <div class="actions"><button class="btn" type="submit" data-i18n="contact.submit"></button></div>
+        </form>
+        <div id="result" hidden>
+          <h3 data-i18n="contact.summaryLabel"></h3>
+          <pre class="summary" id="summary"></pre>
+          <div class="actions"><button class="btn btn--secondary" type="button" id="copy" data-i18n="contact.copy"></button></div>
+          <p class="status" id="copy-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><span data-i18n="footer.address"></span> · <a href="tel:053000000">053 000 000</a></p>
+      <p>© 2026 Baan Mai Roasters · <span data-i18n="footer.rights"></span></p>
+    </div>
+  </footer>
+
+  <!-- inline:dict -->
+  <!-- inline:runtime -->
+  <script>
+    /* Page logic. Text always comes from SitePrefs.t(); messages keep their key in data-i18n, so a language
+       switch re-translates them without touching what the user typed. */
+    (function () {
+      var P = window.SitePrefs;
+      var form = document.getElementById('order');
+      var result = document.getElementById('result');
+      var summary = document.getElementById('summary');
+      var status = document.getElementById('copy-status');
+      var order = null;
+
+      function setError(input, key) {
+        var el = document.getElementById(input.id + '-error');
+        if (key) {
+          el.setAttribute('data-i18n', key);
+          P.apply(el);
+          input.setAttribute('aria-invalid', 'true');
+        } else {
+          el.removeAttribute('data-i18n');
+          el.textContent = '';
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function renderSummary() {
+        if (!order) return;
+        summary.textContent = P.t('contact.summary', {
+          plan: P.t('pricing.' + order.plan + '.name'),
+          name: order.name,
+          phone: order.phone
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var phone = form.phone.value.replace(/\D/g, '');
+        setError(form.name, name ? null : 'errors.nameRequired');
+        setError(form.phone, /^\d{9,10}$/.test(phone) ? null : 'errors.phoneInvalid');
+        var firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) { firstInvalid.focus(); return; }
+        order = { name: name, phone: phone, plan: form.plan.value };
+        renderSummary();
+        result.hidden = false;
+        status.removeAttribute('data-i18n');
+        status.textContent = '';
+      });
+
+      document.getElementById('copy').addEventListener('click', function () {
+        function done(key) { status.setAttribute('data-i18n', key); P.apply(status); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(summary.textContent).then(function () { done('contact.copied'); },
+            function () { done('contact.copyFailed'); });
+        } else {
+          done('contact.copyFailed');
+        }
+      });
+
+      document.addEventListener('prefs:change', function (e) {
+        if (e.detail.changed === 'lang') renderSummary();
+      });
+    })();
+  </script>
+</body>
+</html>

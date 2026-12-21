@@ -1,0 +1,26 @@
+<!--
+  Design Samurai - i18n + theme kit: header controls.
+  Copy into the header, after the navigation. Works with prefs.js and switchers.css.
+  Keys used: a11y.language, a11y.themeDark (add them to every dictionary).
+  Icons: Lucide "sun" and "moon" (ISC license), 20px, stroke 2.
+  TH / EN are text, never flags: a flag is a country, not a language.
+-->
+<div class="prefs" data-prefs>
+  <div class="lang-switch" role="group" aria-label="ภาษา" data-i18n-attr="aria-label:a11y.language">
+    <button type="button" class="lang-switch__option" data-lang-option="th" lang="th" aria-label="ภาษาไทย" aria-pressed="true">TH</button>
+    <button type="button" class="lang-switch__option" data-lang-option="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="โหมดมืด" data-i18n-attr="aria-label:a11y.themeDark;title:a11y.themeDark" title="โหมดมืด">
+    <svg class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true" focusable="false" width="20" height="20"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </svg>
+    <svg class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true" focusable="false" width="20" height="20"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>
+      <path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/>
+      <path d="m19.07 4.93-1.41 1.41"/>
+    </svg>
+  </button>
+</div>

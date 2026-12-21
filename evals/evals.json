@@ -248,6 +248,38 @@
           "Lists what remains unknown and how to measure it (analytics)"
         ]
       }
+    ],
+    "i18n-theme-pro": [
+      {
+        "id": "i18n-1",
+        "prompt": "เว็บร้านทำด้วย Astro อยากเพิ่มปุ่มเปลี่ยนภาษา TH/EN กับ dark mode ต้อง export เป็น HTML ไฟล์เดียวส่งลูกค้าได้ เริ่มยังไงดี",
+        "require_text": [
+          "data-theme",
+          "localStorage"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Reads AGENTS.md/README/SPEC and records a baseline first",
+          "Inline init script first in head to prevent theme flash",
+          "Thai rendered at build time; dictionaries inlined, no fetch, so file:// works",
+          "Escaping </script in inlined code or JSON",
+          "Test matrix 4 states x 6 widths plus storage blocked and JS off",
+          "Does not change prices, phones or links; no invert()"
+        ]
+      },
+      {
+        "id": "i18n-2",
+        "prompt": "Next.js app อยากมีปุ่ม EN/TH ควรใช้สคริปต์แก้ข้อความใน DOM ตรง ๆ ไหม",
+        "require_text": [
+          "React"
+        ],
+        "forbid_hex": true,
+        "expect": [
+          "Says no: React owns the text nodes, use context or state",
+          "Theme still uses the init script with data-theme",
+          "Mentions the one-frame Thai flash or per-language routes trade-off"
+        ]
+      }
     ]
   }
 }
