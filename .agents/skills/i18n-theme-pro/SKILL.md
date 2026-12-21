@@ -14,28 +14,28 @@ Ship language and theme switching into a project that already exists, so it work
 <!-- samurai-rules:start -->
 ## Samurai Rules (shared by every skill)
 
-Output language
-- Reply in Thai when the user writes Thai; neutral professional register, no ครับ/ค่ะ on every line.
-- Keep in English: component names, token names, code, CSS properties, and standard terms (Primary, Hover, Focus, Token, Spec, Breakpoint, Variant).
-- UI copy follows the product language, not the chat language.
-- Numbers use Arabic numerals (16px, 4.5:1, 200ms). Never Thai numerals in specs.
+Decision order
+1. Start with the user brief and brand guidelines.
+2. Meet applicable accessibility requirements and check whether users can complete their tasks. If a brand or project choice conflicts, explain the impact and use the closest accessible option.
+3. Keep the project's stack, design system and conventions where they satisfy the brief and accessibility requirements.
+4. Use Samurai defaults to fill gaps. Apply relevant skills together within the authorized scope and name their contributions.
 
-Writing quality - no AI slop
-- Open with the answer or the decision. No greeting, no restating the request, no "Great question".
-- Every claim carries a number, a token, a WCAG criterion or a named source. Delete any sentence that would fit any project.
-- No hype words: seamless, elevate, stunning, delightful, robust, cutting-edge, game-changer.
-- Tables for specs, bullets for decisions, prose only for reasoning. No closing summary that repeats the body.
-- Scale to the question: a narrow question gets only the relevant sections, still in the skill's order.
-- State assumptions in one line ("Assumed: Web, Light + Dark") instead of asking when a sensible default exists.
+Output language and evidence
+- Reply in Thai when the user writes Thai. Keep component and token names, code and standard technical terms in English. Use the product language for UI copy and Arabic numerals in specs.
+- Support factual claims with approved content, measurements, observations or reliable sources. Ground design judgments in a visible detail, user task or brand goal. Label assumptions and hypotheses.
+- Never invent statistics, business outcomes, testimonials, reviews or sources. Omit unsupported facts or flag missing inputs. Label fixture content clearly.
+- Lead with the decision. Keep specs and reasoning concrete, avoid hype and scale the answer to the task.
 
-Hard rules
-- No raw hex in specs or component code. Reference semantic tokens (`color-bg-fill`). Hex lives only in the token definition table.
-- No emoji in UI, copy, docs, code or answers. Icons: Lucide by default (one set per product). Icon size = font size + 2px, stroke 1.5px at 16px and 2px at 20px and above.
-- Names follow `Base / Purpose / Size / State`. Never `Button-final-v2`, `Blue Button`, `Home Button`.
-- Contrast: text 4.5:1, large text (24px, or 18.66px bold) 3:1, UI boundaries, icons and focus indicators 3:1.
-- Thai text: minimum 14px for any UI label or caption, 16px for body; line height 1.7 body, 1.45 headings and controls. 12-13px is for Latin labels and numerals only.
-- Every interactive spec covers Default, Hover, Focus-visible, Active, Disabled, plus Loading, Error or Selected where they apply.
-- If the task belongs to another Samurai skill, say which one and why. Never switch silently.
+Accessibility requirements
+- Apply the project's accessibility requirements. Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as the default web target and account for criterion exceptions.
+- Text contrast is 4.5:1, or 3:1 for large text (24 CSS px regular or about 18.66 CSS px bold). Apply 3:1 non-text contrast to visual information required to identify controls, states and meaningful graphics against adjacent colors.
+- Check keyboard operation, visible focus that author content does not fully obscure, accessible names and semantics, and reflow against applicable criteria. Report coverage and gaps.
+
+Samurai recommendations
+- Prefer the project's semantic tokens and naming. When defining tokens, keep raw colors in token definitions. The default component naming pattern is Base / Purpose / Size / State.
+- Choose emoji and icons to suit the brand, audience and context. Prefer the existing icon set, with Lucide as the fallback. Give controls accessible names and keep meaning available in text where needed.
+- Start Thai labels and captions at 14px and body at 16px, with line heights around 1.7 for body and 1.45 for headings and controls. Confirm readability with actual content. These are typography recommendations.
+- Include interaction states as applicable, including Default, Hover, Focus-visible, Active, Disabled, Loading, Error and Selected.
 <!-- samurai-rules:end -->
 
 ## Defaults (the standard brief)

@@ -1,0 +1,13 @@
+# Visual QA for rendered websites
+
+1. Record the build or revision, URL or run command, affected routes, main user tasks and brand references. Scope a component review to its host page and affected variants. For a landing page check navigation and its main CTA. For a flow cover the affected steps and relevant success, error and recovery states. Include changed locales, themes and content extremes.
+2. Open the actual page using the project browser runner, DevTools or other available browser tool. Reuse installed checks. Let fonts and images load and trigger lazy content as needed. Capture the full page at mobile and desktop sizes per affected route (default 360 x 800 and 1440 x 900 CSS px). Record browser, viewport, route, state, locale and theme. Add evidence for menus, dialogs and errors where relevant.
+3. Inspect captures and the live viewport for text overflow, unintended image crop, overlapping controls, horizontal scrolling, alignment and spacing. Compare visual hierarchy, CTA prominence, type, color and imagery against the brand and task. Check sticky elements while scrolling. Verify corner treatments, primary and secondary button emphasis, scroll discovery and direction, and video poster, playback, pause and reduced-motion states where applicable.
+4. Follow navigation and the main CTA using the intended input. Confirm each destination exists and displays the promised content or state. A URL fragment change alone is insufficient. Compare visible business facts with the brief, including hours, prices and labels for demo actions. Exercise applicable menus, dialogs, forms and their feedback, using safe test data for submissions. Repeat key paths with Tab, Shift+Tab, Enter or Space, and Escape where relevant. Check visible and unobscured focus, order, trap avoidance and focus return. Check accessible names, semantics, contrast, zoom and reflow using available tools. Record any screen reader or automated audit used.
+5. After the final fix, recapture affected pages at both sizes and rerun affected paths and checks. Attach the latest evidence to the final revision.
+
+## Report
+
+- Automated checks. Record command or tool, coverage and observed result.
+- Manual checks. Record visual observations, input steps and accessibility findings. Give the route, viewport, state, expected and observed behavior, severity, evidence and retest status for each issue.
+- Untested. Record missing routes, states, checks and reasons. When the browser, capture tool or page is unavailable, report the blocked checks. Limit any pass to observed results. Screenshots, code review and automated scans alone cannot establish interaction usability or WCAG conformance.

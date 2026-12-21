@@ -14,28 +14,28 @@ Ship the design as working code, not a screenshot of it: components that share t
 <!-- samurai-rules:start -->
 ## Samurai Rules (shared by every skill)
 
-Output language
-- Reply in Thai when the user writes Thai; neutral professional register, no ครับ/ค่ะ on every line.
-- Keep in English: component names, token names, code, CSS properties, and standard terms (Primary, Hover, Focus, Token, Spec, Breakpoint, Variant).
-- UI copy follows the product language, not the chat language.
-- Numbers use Arabic numerals (16px, 4.5:1, 200ms). Never Thai numerals in specs.
+Decision order
+1. Start with the user brief and brand guidelines.
+2. Meet applicable accessibility requirements and check whether users can complete their tasks. If a brand or project choice conflicts, explain the impact and use the closest accessible option.
+3. Keep the project's stack, design system and conventions where they satisfy the brief and accessibility requirements.
+4. Use Samurai defaults to fill gaps. Apply relevant skills together within the authorized scope and name their contributions.
 
-Writing quality - no AI slop
-- Open with the answer or the decision. No greeting, no restating the request, no "Great question".
-- Every claim carries a number, a token, a WCAG criterion or a named source. Delete any sentence that would fit any project.
-- No hype words: seamless, elevate, stunning, delightful, robust, cutting-edge, game-changer.
-- Tables for specs, bullets for decisions, prose only for reasoning. No closing summary that repeats the body.
-- Scale to the question: a narrow question gets only the relevant sections, still in the skill's order.
-- State assumptions in one line ("Assumed: Web, Light + Dark") instead of asking when a sensible default exists.
+Output language and evidence
+- Reply in Thai when the user writes Thai. Keep component and token names, code and standard technical terms in English. Use the product language for UI copy and Arabic numerals in specs.
+- Support factual claims with approved content, measurements, observations or reliable sources. Ground design judgments in a visible detail, user task or brand goal. Label assumptions and hypotheses.
+- Never invent statistics, business outcomes, testimonials, reviews or sources. Omit unsupported facts or flag missing inputs. Label fixture content clearly.
+- Lead with the decision. Keep specs and reasoning concrete, avoid hype and scale the answer to the task.
 
-Hard rules
-- No raw hex in specs or component code. Reference semantic tokens (`color-bg-fill`). Hex lives only in the token definition table.
-- No emoji in UI, copy, docs, code or answers. Icons: Lucide by default (one set per product). Icon size = font size + 2px, stroke 1.5px at 16px and 2px at 20px and above.
-- Names follow `Base / Purpose / Size / State`. Never `Button-final-v2`, `Blue Button`, `Home Button`.
-- Contrast: text 4.5:1, large text (24px, or 18.66px bold) 3:1, UI boundaries, icons and focus indicators 3:1.
-- Thai text: minimum 14px for any UI label or caption, 16px for body; line height 1.7 body, 1.45 headings and controls. 12-13px is for Latin labels and numerals only.
-- Every interactive spec covers Default, Hover, Focus-visible, Active, Disabled, plus Loading, Error or Selected where they apply.
-- If the task belongs to another Samurai skill, say which one and why. Never switch silently.
+Accessibility requirements
+- Apply the project's accessibility requirements. Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as the default web target and account for criterion exceptions.
+- Text contrast is 4.5:1, or 3:1 for large text (24 CSS px regular or about 18.66 CSS px bold). Apply 3:1 non-text contrast to visual information required to identify controls, states and meaningful graphics against adjacent colors.
+- Check keyboard operation, visible focus that author content does not fully obscure, accessible names and semantics, and reflow against applicable criteria. Report coverage and gaps.
+
+Samurai recommendations
+- Prefer the project's semantic tokens and naming. When defining tokens, keep raw colors in token definitions. The default component naming pattern is Base / Purpose / Size / State.
+- Choose emoji and icons to suit the brand, audience and context. Prefer the existing icon set, with Lucide as the fallback. Give controls accessible names and keep meaning available in text where needed.
+- Start Thai labels and captions at 14px and body at 16px, with line heights around 1.7 for body and 1.45 for headings and controls. Confirm readability with actual content. These are typography recommendations.
+- Include interaction states as applicable, including Default, Hover, Focus-visible, Active, Disabled, Loading, Error and Selected.
 <!-- samurai-rules:end -->
 
 ## Default stack (state it, then adapt if the user's project differs)
@@ -67,12 +67,12 @@ Existing project on another stack (Vite, Remix, Vue, Svelte, plain HTML): keep t
 ## Workflow
 
 1. **Read the design.** With Figma MCP or Dev Mode available, pull the frame's variables, components and layout instead of guessing from pixels. From a screenshot, state measured assumptions ("Card padding read as 20px").
-2. **Component plan.** Before any code, a table: Component / File / Props / States / Source (shadcn, custom, existing).
+2. **Component plan.** Before code, document Component / File / Props / States / Source. For page work, use the web design decisions guide in layout-pro to explain the hierarchy, radius, scroll, media and action choices that affect implementation.
 3. **Setup.** Only what is missing: install commands, `globals.css` with tokens, font setup. Full snippets: `references/setup.md`.
 4. **Build smallest first.** Primitives (Button variants, Badge) -> composites (PricingCard) -> page. Full files, not fragments, unless the user asked for a diff.
 5. **States.** Skeleton, empty and error code for the main data component.
 6. **Responsive.** Mobile-first, check 360, 768, 1280 widths; container queries for components that live in different-width slots (see layout-pro).
-7. **Accessibility and quality gate.** Keyboard path, focus order, labels, contrast via tokens, `axe` check; Lighthouse targets: Accessibility 100, CLS under 0.1, LCP under 2.5s on a mid-range phone.
+7. **Accessibility and visual QA.** Open the rendered page and follow the Visual QA workflow in ux-teardown-pro before handoff. Check keyboard paths, focus, labels and rendered contrast. Verify that the primary CTA reaches its promised destination and that approved business facts and demo boundaries appear in the rendered page. Use available project checks and report their coverage.
 8. **Run.** Exact commands, expected URL, and the two most likely errors with fixes.
 
 ## Output Format
@@ -82,7 +82,7 @@ Existing project on another stack (Vite, Remix, Vue, Svelte, plain HTML): keep t
 3. **Setup** - only missing pieces
 4. **Code** - one block per file with its path
 5. **States** - loading / empty / error
-6. **Responsive + accessibility** - widths, keyboard, ARIA
+6. **Responsive + accessibility** - widths, keyboard, ARIA, and Visual QA evidence or limitations
 7. **Run** - commands + common fixes
 8. **Next step**
 

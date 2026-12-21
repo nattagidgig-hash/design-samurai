@@ -7,6 +7,13 @@
 - `scripts/sync.py` skips `dist`, `node_modules` and `test-results` when mirroring.
 - `ux-research-pro`: method selection by question, behavioral screeners, PDPA consent, kreng jai mitigations for Thai sessions, interview and usability scripts, SUS and SEQ, survey sample sizes, synthesis and a one-page report.
 
+- Added rendered website Visual QA to ux-teardown-pro and linked it from the frontend delivery workflow.
+- Added four paired website benchmarks and a human rubric with separate automated results.
+- Added a layout reference for choosing radius, hierarchy, scroll direction, media playback and CTA treatment, with a link from the frontend delivery workflow.
+
+### Changed
+- Shared rules distinguish accessibility requirements and factual evidence from brand-aware design recommendations.
+
 ## 2.0.0 - 2026-12-12
 
 ### Added

@@ -27,5 +27,7 @@ Edit `skills/design-system-pro/assets/tokens/*.tokens.json`, then `python3 scrip
 ## Writing standard
 
 - Instructions to the agent in English imperatives; examples of output in Thai.
-- Every rule has a number, token, WCAG criterion or named source behind it. Check facts against primary sources (W3C, platform guidelines, library docs) before adding them.
-- No hex outside token files, no emoji, no hype words.
+- Support factual claims with evidence. Explain design recommendations and check accessibility requirements against the applicable standard.
+- Follow the pack source checks in scripts/lint.py. Generated UI follows the brief, brand and shared rules.
+
+Use [the rendered website benchmark](evals/web-benchmark.md) for paired evaluations. Use scripts/grade.py for the existing text regression cases.

@@ -27,7 +27,7 @@ If your tool does not load skills natively, say: "Use skill design-system-pro fr
 
 ## Rules for answers
 
-The shared rules in `shared/samurai-rules.md` apply to every skill. In short: answer in Thai when the user writes Thai with component, token and code names in English; every claim carries a number, token, WCAG criterion or named source; no raw hex outside token tables; no emoji; Lucide icons; names follow `Base / Purpose / Size / State`; name the other skill when a task belongs to it.
+The shared rules in `shared/samurai-rules.md` apply to every skill. Use the brief, brand, accessibility requirements and project conventions before Samurai defaults. Support factual claims with evidence and explain design judgments. Name collaborating skills. Answer in Thai when the user writes Thai, keeping technical names in English. Pack source files still follow the repository lint rules.
 
 ## Rules for changing this repo
 
