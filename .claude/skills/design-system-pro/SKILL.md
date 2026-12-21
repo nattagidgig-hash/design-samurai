@@ -151,3 +151,4 @@ Output (Thai, abridged):
 - Accessibility audit beyond contrast -> accessibility-pro
 - Charts and dashboards -> dataviz-pro (uses `color-data-*`)
 - Grid, breakpoints, fluid type -> layout-pro
+- Wiring Light/Dark and TH/EN switching into a site -> i18n-theme-pro

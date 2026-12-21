@@ -20,6 +20,7 @@ Agent Skills pack สำหรับงานออกแบบ UX/UI ตั้�
 | `ai-ux-pro` | ออกแบบฟีเจอร์ AI: แชต, copilot, agent, streaming, citation, ขั้นตอนให้ผู้ใช้อนุมัติ |
 | `layout-pro` | Grid, breakpoint, container query, fluid type, safe area, layout ของ dashboard |
 | `dataviz-pro` | เลือกชนิดกราฟ, สีของข้อมูล, KPI card, dashboard ที่อ่านได้ในไม่กี่วินาที |
+| `i18n-theme-pro` | เพิ่มปุ่มสลับภาษา TH/EN และ Light/Dark ให้เว็บที่มีอยู่แล้วทุก stack พร้อมชุดโค้ด, ตัวตรวจคำแปล และเทสต์ 4 สถานะ x 6 ความกว้าง |
 | `ux-research-pro` | วางแผนรีเสิร์ช, screener, สคริปต์ usability test, แบบสอบถาม, สรุป insight ให้เหมาะกับผู้ใช้ไทย |
 
 ## สิ่งที่มาพร้อมแพ็ก

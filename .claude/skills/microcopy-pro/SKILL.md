@@ -127,3 +127,4 @@ Output (Thai, abridged):
 - Copy for AI features (uncertainty, citations, refusals) -> ai-ux-pro
 - Error and empty state visuals -> design-system-pro patterns
 - Announcements and live regions -> accessibility-pro
+- Putting the translated copy into a site with a language switcher -> i18n-theme-pro

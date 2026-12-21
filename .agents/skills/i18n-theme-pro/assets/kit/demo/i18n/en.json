@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Baan Mai Roasters | Fresh-roasted coffee from Doi Chang",
+    "description": "A small roastery in Chiang Mai. Roasted every week, delivered anywhere in Thailand."
+  },
+  "a11y": {
+    "language": "Language",
+    "themeDark": "Dark mode",
+    "skip": "Skip to content",
+    "mainNav": "Main menu"
+  },
+  "nav": {
+    "beans": "Beans",
+    "pricing": "Plans",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Roasted this week, at your door this week",
+    "lead": "We roast Doi Chang beans every Monday and ship within 48 hours, so the aroma is still there when you open the bag.",
+    "cta": "Choose a plan",
+    "imageAlt": "A bag of medium-roast coffee beans next to a cup of black coffee on a wooden table"
+  },
+  "beans": {
+    "title": "Our beans",
+    "light": {
+      "name": "Light roast",
+      "note": "Bright and fruity, made for pour-over"
+    },
+    "medium": {
+      "name": "Medium roast",
+      "note": "Caramel-sweet, an everyday cup"
+    },
+    "dark": {
+      "name": "Dark roast",
+      "note": "Bold, made for milk and espresso"
+    }
+  },
+  "pricing": {
+    "title": "Monthly plans",
+    "perMonth": "per month",
+    "starter": {
+      "name": "Starter",
+      "detail": "250 g, 1 delivery"
+    },
+    "regular": {
+      "name": "Regular",
+      "detail": "250 g, 2 deliveries"
+    }
+  },
+  "faq": {
+    "title": "FAQ",
+    "q1": "Can I cancel my plan?",
+    "a1": "Yes, any time before the next roast day, with no fee.",
+    "q2": "Do you ship outside Chiang Mai?",
+    "a2": "We ship anywhere in Thailand. Shipping is included in the plan price."
+  },
+  "contact": {
+    "title": "Order on LINE",
+    "lead": "Fill in your details, then copy the message into our LINE chat.",
+    "name": "Name",
+    "namePh": "e.g. Somchai Jaidee",
+    "phone": "Phone number",
+    "phonePh": "e.g. 0812345678",
+    "plan": "Plan",
+    "planStarter": "Starter",
+    "planRegular": "Regular",
+    "submit": "Create order message",
+    "copy": "Copy message",
+    "copied": "Copied. Paste it into our LINE chat.",
+    "copyFailed": "Could not copy automatically. Press and hold the message to copy it.",
+    "summaryLabel": "Message to send on LINE",
+    "summary": "Hello, I'd like to order the {plan} plan.\nName: {name}\nPhone: {phone}"
+  },
+  "errors": {
+    "nameRequired": "Enter your name so we know who to address",
+    "phoneInvalid": "Phone number must be 9-10 digits"
+  },
+  "footer": {
+    "address": "Nimmanhaemin Road, Soi 9, Chiang Mai",
+    "rights": "All rights reserved"
+  }
+}
