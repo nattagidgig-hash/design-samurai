@@ -11,6 +11,10 @@
 - Added four paired website benchmarks and a human rubric with separate automated results.
 - Added a layout reference for choosing radius, hierarchy, scroll direction, media playback and CTA treatment, with a link from the frontend delivery workflow.
 
+### Fixed
+- `scripts/` read and write files as UTF-8, so `sync.py`, `lint.py`, `tokens.py` and `grade.py` run on Windows with a non-UTF-8 code page (for example Thai `cp874`) without `PYTHONUTF8=1`.
+- Compiled Python files are no longer tracked.
+
 ### Changed
 - Shared rules distinguish accessibility requirements and factual evidence from brand-aware design recommendations.
 

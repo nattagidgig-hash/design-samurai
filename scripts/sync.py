@@ -13,7 +13,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 MIRRORS = [ROOT / ".claude/skills", ROOT / ".agents/skills"]
-RULES = (ROOT / "shared/samurai-rules.md").read_text().strip()
+RULES = (ROOT / "shared/samurai-rules.md").read_text(encoding="utf-8").strip()
 BLOCK = re.compile(r"<!-- samurai-rules:start -->.*?<!-- samurai-rules:end -->", re.S)
 INJECTED = f"<!-- samurai-rules:start -->\n{RULES}\n<!-- samurai-rules:end -->"
 
@@ -41,7 +41,7 @@ def main() -> int:
 
     for d in skill_dirs:
         f = d / "SKILL.md"
-        text = f.read_text()
+        text = f.read_text(encoding="utf-8")
         if not BLOCK.search(text):
             problems.append(f"{f.relative_to(ROOT)}: missing samurai-rules markers")
             continue
@@ -50,7 +50,7 @@ def main() -> int:
             if check:
                 problems.append(f"{f.relative_to(ROOT)}: shared rules block is stale")
             else:
-                f.write_text(updated)
+                f.write_text(updated, encoding="utf-8")
 
     names = {d.name for d in skill_dirs}
     for mirror in MIRRORS:

@@ -19,14 +19,15 @@ def main():
     if len(sys.argv) != 4:
         print(__doc__)
         return 2
+    sys.stdout.reconfigure(errors="replace")  # quoted answer lines may not fit a Windows code page
     skill, case_id, answer_path = sys.argv[1:]
-    data = json.loads((ROOT / "evals/evals.json").read_text())
+    data = json.loads((ROOT / "evals/evals.json").read_text(encoding="utf-8"))
     cases = {c["id"]: c for c in data["skills"].get(skill, [])}
     if case_id not in cases:
         print(f"Unknown case {case_id} for {skill}. Known: {', '.join(cases) or 'none'}")
         return 2
     case = cases[case_id]
-    answer = pathlib.Path(answer_path).read_text()
+    answer = pathlib.Path(answer_path).read_text(encoding="utf-8")
     failures = []
     for needle in case.get("require_text", []):
         if needle.lower() not in answer.lower():
