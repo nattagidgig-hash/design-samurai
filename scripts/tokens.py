@@ -157,7 +157,7 @@ def data_separation(modes):
 
 
 def load(name):
-    return json.loads((SRC / name).read_text())
+    return json.loads((SRC / name).read_text(encoding="utf-8"))
 
 
 def lookup(tree, path):
@@ -363,14 +363,14 @@ def main():
     if cmd == "build":
         tables = ROOT / "skills/design-system-pro/references/token-tables.md"
         tables.parent.mkdir(parents=True, exist_ok=True)
-        tables.write_text(build_tables(modes))
+        tables.write_text(build_tables(modes), encoding="utf-8")
         css = build_css(modes)
         for p in ("skills/design-system-pro/assets/tokens.css", "skills/designer-to-code-pro/assets/tokens.css"):
             (ROOT / p).parent.mkdir(parents=True, exist_ok=True)
-            (ROOT / p).write_text(css)
+            (ROOT / p).write_text(css, encoding="utf-8")
         pal = ROOT / "skills/dataviz-pro/references/data-palette.md"
         pal.parent.mkdir(parents=True, exist_ok=True)
-        pal.write_text(build_palette(modes))
+        pal.write_text(build_palette(modes), encoding="utf-8")
         print("Built token tables, tokens.css x2, data palette")
     elif cmd == "check-generated":
         expected = {
@@ -379,7 +379,7 @@ def main():
             "skills/designer-to-code-pro/assets/tokens.css": build_css(modes),
             "skills/dataviz-pro/references/data-palette.md": build_palette(modes),
         }
-        stale = [p for p, txt in expected.items() if not (ROOT / p).exists() or (ROOT / p).read_text() != txt]
+        stale = [p for p, txt in expected.items() if not (ROOT / p).exists() or (ROOT / p).read_text(encoding="utf-8") != txt]
         if stale:
             print("Generated files are stale, run: python3 scripts/tokens.py build")
             print("\n".join("  " + s for s in stale))

@@ -50,7 +50,7 @@ def main():
         if not f.exists():
             errors.append(f"{d.relative_to(ROOT)}: missing SKILL.md")
             continue
-        text = f.read_text()
+        text = f.read_text(encoding="utf-8")
         fm = frontmatter(text)
         if fm is None:
             errors.append(f"{rel}: missing frontmatter")
@@ -84,7 +84,7 @@ def main():
     for p in scan:
         if not p.exists():
             continue
-        for i, line in enumerate(p.read_text().splitlines(), 1):
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             if EMOJI.search(line):
                 errors.append(f"{p.relative_to(ROOT)}:{i}: emoji or pictograph found")
 
